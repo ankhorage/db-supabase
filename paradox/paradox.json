@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.0.12",
+      "value": "v2.0.13",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -1072,7 +1072,7 @@
         {
           "name": "removeChannel",
           "kind": "method",
-          "type": "(channel: SupabaseRealtimeChannel) => Promise<\"ok\" | \"timed out\" | \"error\">",
+          "type": "(channel: SupabaseRealtimeChannel) => Promise<\"error\" | \"ok\" | \"timed out\">",
           "required": true,
           "description": null
         }

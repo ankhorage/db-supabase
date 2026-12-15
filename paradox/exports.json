@@ -856,7 +856,7 @@
       {
         "name": "removeChannel",
         "kind": "method",
-        "type": "(channel: SupabaseRealtimeChannel) => Promise<\"ok\" | \"timed out\" | \"error\">",
+        "type": "(channel: SupabaseRealtimeChannel) => Promise<\"error\" | \"ok\" | \"timed out\">",
         "required": true,
         "description": null
       }

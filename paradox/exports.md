@@ -246,7 +246,7 @@ Source: `src/types.ts:25:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | channel | method | `(topic: string) => SupabaseRealtimeChannel` | yes |  |
-| removeChannel | method | `(channel: SupabaseRealtimeChannel) => Promise<"ok" \| "timed out" \| "error">` | yes |  |
+| removeChannel | method | `(channel: SupabaseRealtimeChannel) => Promise<"error" \| "ok" \| "timed out">` | yes |  |
 
 ## SupabaseRealtimePayload
 
