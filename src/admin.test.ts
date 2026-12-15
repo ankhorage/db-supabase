@@ -11,9 +11,9 @@ test('generates create collection SQL without executing by default', async () =>
   const result = await adapter.createCollection({
     name: 'posts',
     fields: [
-      { name: 'title', type: 'text', required: true },
-      { name: 'like_count', type: 'number', defaultValue: 0 },
-      { name: 'published', type: 'boolean', defaultValue: false },
+      { name: 'title', required: true, type: 'text' },
+      { defaultValue: 0, name: 'like_count', type: 'number' },
+      { defaultValue: false, name: 'published', type: 'boolean' },
     ],
   });
 

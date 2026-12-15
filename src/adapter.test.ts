@@ -3,8 +3,8 @@ import { expect, test } from 'bun:test';
 import { createSupabaseDbAdapter } from './adapter.js';
 
 interface FetchCall {
-  readonly url: string;
   readonly init: RequestInit | undefined;
+  readonly url: string;
 }
 
 interface PostRecord {
@@ -27,7 +27,7 @@ test('maps select input to Supabase PostgREST query params', async () => {
     table: 'posts',
     columns: ['id', 'title'],
     filters: [{ field: 'title', operator: 'startsWith', value: 'Hel' }],
-    sort: [{ field: 'title', direction: 'desc' }],
+    sort: [{ direction: 'desc', field: 'title' }],
     page: { limit: 10, offset: 5 },
   });
 
@@ -164,7 +164,7 @@ function fetchInputToString(input: RequestInfo | URL): string {
   return input.url;
 }
 
-function readHeader(init: RequestInit | undefined, name: string): string | null {
+function readHeader(init: RequestInit | undefined, name: string): null | string {
   const headers = new Headers(init?.headers);
 
   return headers.get(name);

@@ -17,18 +17,18 @@ import type { SupabaseDbAdapter, SupabaseDbAdapterOptions } from './types.js';
 import { validateFilters, validateKey, validateUrl } from './validation.js';
 
 interface NormalizedConfig {
-  readonly url: string;
   readonly anonKey: string;
-  readonly schema: string;
   readonly fetch: typeof fetch;
   readonly realtime: boolean;
   readonly realtimeClient: SupabaseDbAdapterOptions['realtimeClient'];
+  readonly schema: string;
+  readonly url: string;
 }
 
 type DbFailureResult = Extract<DbResult<unknown>, { readonly ok: false }>;
 interface DbFindByIdSuccessResult<TRecord extends object> {
+  readonly data: null | TRecord;
   readonly ok: true;
-  readonly data: TRecord | null;
 }
 
 export function createSupabaseDbAdapter(options: SupabaseDbAdapterOptions): SupabaseDbAdapter {
@@ -82,7 +82,7 @@ function deleteRows<TRecord extends object>(
 async function findRowById<TRecord extends object>(
   config: NormalizedConfig,
   input: DbFindByIdInput,
-): Promise<DbResult<TRecord | null>> {
+): Promise<DbResult<null | TRecord>> {
   const result = await requestRows<TRecord>(
     config,
     buildSelectUrl(config.url, {
@@ -226,7 +226,7 @@ async function readJsonBody(response: Response): Promise<unknown> {
   }
 }
 
-function normalizeRecords<TRecord extends object>(value: unknown): TRecord[] | null {
+function normalizeRecords<TRecord extends object>(value: unknown): null | TRecord[] {
   if (Array.isArray(value)) return value.filter(isRecord<TRecord>);
   if (isRecord<TRecord>(value)) return [value];
   return null;

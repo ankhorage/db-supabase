@@ -10,11 +10,11 @@ import type { SupabaseDbAdminAdapterOptions } from './types.js';
 import { quoteIdentifier, validateKey, validateUrl } from './validation.js';
 
 interface NormalizedAdminConfig {
-  readonly url: string;
-  readonly schema: string;
-  readonly serviceRoleKey?: string;
   readonly execute: boolean;
+  readonly schema: string;
+  readonly url: string;
   readonly executeSql?: SupabaseDbAdminAdapterOptions['executeSql'];
+  readonly serviceRoleKey?: string;
 }
 
 export function createSupabaseDbAdminAdapter(
