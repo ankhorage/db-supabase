@@ -122,6 +122,6 @@ function normalizeKind(value: string | undefined): DbChangeKind | null {
   }
 }
 
-function normalizeRecord<TRecord extends object>(value: unknown): TRecord | null {
+function normalizeRecord<TRecord extends object>(value: unknown): null | TRecord {
   return isRecord<TRecord>(value) ? value : null;
 }

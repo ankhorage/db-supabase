@@ -6,7 +6,7 @@ import type {
 } from '@ankhorage/contracts/db';
 
 interface SupabaseRealtimePostgresChangesFilter {
-  readonly event: 'INSERT' | 'UPDATE' | 'DELETE' | '*';
+  readonly event: '*' | 'DELETE' | 'INSERT' | 'UPDATE';
   readonly schema: string;
   readonly table: string;
   readonly filter?: string;
@@ -19,50 +19,50 @@ export interface SupabaseRealtimeChannel {
     callback: (payload: SupabaseRealtimePayload) => void,
   ): SupabaseRealtimeChannel;
   subscribe(callback?: (status: string) => void): SupabaseRealtimeChannel;
-  unsubscribe(): Promise<'ok' | 'timed out' | 'error'>;
+  unsubscribe(): Promise<'error' | 'ok' | 'timed out'>;
 }
 
 export interface SupabaseRealtimeClient {
   channel(topic: string): SupabaseRealtimeChannel;
-  removeChannel(channel: SupabaseRealtimeChannel): Promise<'ok' | 'timed out' | 'error'>;
+  removeChannel(channel: SupabaseRealtimeChannel): Promise<'error' | 'ok' | 'timed out'>;
 }
 
 export interface SupabaseRealtimePayload {
-  eventType?: string;
-  schema?: string;
-  table?: string;
   commit_timestamp?: string;
+  errors?: null | string[];
+  eventType?: string;
   new?: unknown;
   old?: unknown;
-  errors?: string[] | null;
+  schema?: string;
+  table?: string;
 }
 
 export interface SupabaseDbAdapterOptions {
-  readonly url: string;
   readonly anonKey: string;
-  readonly schema?: string;
+  readonly url: string;
   readonly fetch?: typeof fetch;
   readonly realtime?: boolean;
   readonly realtimeClient?: SupabaseRealtimeClient;
+  readonly schema?: string;
 }
 
 export interface SupabaseDbAdminAdapterOptions {
   readonly url: string;
-  readonly serviceRoleKey?: string;
-  readonly schema?: string;
   readonly execute?: boolean;
+  readonly schema?: string;
+  readonly serviceRoleKey?: string;
   readonly executeSql?: (sql: string) => Promise<DbAdminSqlExecutionResult>;
 }
 
 export type DbAdminSqlExecutionResult =
   | {
-      readonly ok: true;
-    }
-  | {
-      readonly ok: false;
-      readonly error: DbAdminResult extends { readonly ok: false; readonly error: infer TError }
+      readonly error: DbAdminResult extends { readonly error: infer TError; readonly ok: false }
         ? TError
         : never;
+      readonly ok: false;
+    }
+  | {
+      readonly ok: true;
     };
 
 export type SupabaseDbAdapter = DbAdapter & Partial<DbRealtimeAdapter>;

@@ -131,13 +131,13 @@ test('subscribes to a specific record using a Supabase filter', () => {
 });
 
 function createFakeRealtimeClient(): SupabaseRealtimeClient & {
-  emit(payload: SupabaseRealtimePayload): void;
+  readonly lastFilter: undefined | { readonly filter?: string };
   readonly removedChannels: number;
-  readonly lastFilter: { readonly filter?: string } | undefined;
+  emit(payload: SupabaseRealtimePayload): void;
 } {
   let callback: ((payload: SupabaseRealtimePayload) => void) | undefined;
   let removedChannels = 0;
-  let lastFilter: { readonly filter?: string } | undefined;
+  let lastFilter: undefined | { readonly filter?: string };
 
   const channel: SupabaseRealtimeChannel = {
     on(_type, filter, nextCallback) {
