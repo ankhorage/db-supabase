@@ -1,5 +1,8 @@
 import type { DbAdapterError } from '@ankhorage/contracts/db';
 
+// PostgreSQL SQLSTATE for unique_violation, surfaced by PostgREST as `code`.
+const UNIQUE_VIOLATION_CODE = '23505';
+
 export function createDbError(code: string, message: string, cause?: unknown): DbAdapterError {
   return cause === undefined ? { code, message } : { code, message, cause };
 }
@@ -15,6 +18,14 @@ export function mapHttpError(status: number, body: unknown): DbAdapterError {
     return createDbError(
       'permission_denied',
       providerMessage ?? 'Supabase Database denied the request.',
+      body,
+    );
+  }
+
+  if (status === 409 || readProviderCode(body) === UNIQUE_VIOLATION_CODE) {
+    return createDbError(
+      'conflict',
+      providerMessage ?? 'Supabase Database rejected a conflicting write.',
       body,
     );
   }
@@ -59,6 +70,13 @@ function readProviderMessage(body: unknown): string | undefined {
   }
 
   return undefined;
+}
+
+/*** Reads the PostgREST error code from a provider error body, when present. */
+function readProviderCode(body: unknown): string | undefined {
+  if (!isRecord(body)) return undefined;
+  const { code } = body;
+  return typeof code === 'string' ? code : undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
