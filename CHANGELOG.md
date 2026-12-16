@@ -1,5 +1,11 @@
 # @ankhorage/supabase-db
 
+## 2.1.0
+
+### Minor Changes
+
+- e2b48f3: Add an optional caller-scoped `accessToken` adapter option, sent as the bearer token so row level security evaluates the verified caller, and map duplicate-key failures to a stable `conflict` error code.
+
 ## 2.0.14
 
 ### Patch Changes

@@ -140,7 +140,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/errors.ts">
       src/errors.ts
-      <small>5 functions</small>
+      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/query.ts">
@@ -184,7 +184,7 @@
     <article class="item" data-search="documentation.public-function.description warning Exported function createSupabaseDbAdapter has no documentation description. src/adapter.ts">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function createSupabaseDbAdapter has no documentation description.</p>
-          <p class="muted"><code>src/adapter.ts:34</code></p>
+          <p class="muted"><code>src/adapter.ts:35</code></p>
         </article><article class="item" data-search="documentation.public-function.description warning Exported function createSupabaseDbAdminAdapter has no documentation description. src/admin.ts">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function createSupabaseDbAdminAdapter has no documentation description.</p>
@@ -589,7 +589,7 @@
               <article class="item" id="symbol-createsupabasedbadapter" data-search="createSupabaseDbAdapter  function src/adapter.ts  SupabaseDbAdapter SupabaseDbAdapterOptions (options: SupabaseDbAdapterOptions) =&gt; SupabaseDbAdapter">
     <h4>createSupabaseDbAdapter</h4>
     
-    <p class="muted">function • <code>src/adapter.ts:34:1</code></p>
+    <p class="muted">function • <code>src/adapter.ts:35:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -686,7 +686,7 @@
               <article class="item" id="symbol-dbadminsqlexecutionresult" data-search="DbAdminSqlExecutionResult  unknown src/types.ts ">
     <h4>DbAdminSqlExecutionResult</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:57:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:65:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -696,18 +696,22 @@
   </article><article class="item" id="symbol-supabasedbadapter" data-search="SupabaseDbAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:68:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:76:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-supabasedbadapteroptions" data-search="SupabaseDbAdapterOptions  type src/types.ts  SupabaseRealtimeClient">
+  </article><article class="item" id="symbol-supabasedbadapteroptions" data-search="SupabaseDbAdapterOptions  type src/types.ts Options for the Supabase database adapter.&#10;&#10;`accessToken` is the caller-scoped access token, already verified by the host. When present it is&#10;sent as the bearer token so Postgres row level security evaluates the caller&#39;s identity instead&#10;of the anonymous role. The anon key remains the `apikey`. SupabaseRealtimeClient">
     <h4>SupabaseDbAdapterOptions</h4>
     
-    <p class="muted">type • <code>src/types.ts:40:1</code></p>
-    
+    <p class="muted">type • <code>src/types.ts:47:1</code></p>
+    <p>Options for the Supabase database adapter.
+
+`accessToken` is the caller-scoped access token, already verified by the host. When present it is
+sent as the bearer token so Postgres row level security evaluates the caller&#39;s identity instead
+of the anonymous role. The anon key remains the `apikey`.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseRealtimeClient</li></ul></div>
@@ -716,6 +720,12 @@
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>accessToken</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>anonKey</code></td>
             <td>property</td>
             <td><code>string</code></td>
@@ -757,7 +767,7 @@
   </article><article class="item" id="symbol-supabasedbadminadapter" data-search="SupabaseDbAdminAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdminAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:69:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:77:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -767,7 +777,7 @@
   </article><article class="item" id="symbol-supabasedbadminadapteroptions" data-search="SupabaseDbAdminAdapterOptions  type src/types.ts  DbAdminSqlExecutionResult">
     <h4>SupabaseDbAdminAdapterOptions</h4>
     
-    <p class="muted">type • <code>src/types.ts:49:1</code></p>
+    <p class="muted">type • <code>src/types.ts:57:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1179,10 +1189,10 @@
   participant participant_validateKey as validateKey
   participant participant_validateUrl as validateUrl
   participant_createSupabaseDbAdapter-&gt;&gt;participant_normalizeConfig: normalizeConfig()
-  participant_normalizeConfig-&gt;&gt;participant_validateUrl: validateUrl()
-  participant_validateUrl--&gt;&gt;participant_normalizeConfig: return
   participant_normalizeConfig-&gt;&gt;participant_validateKey: validateKey()
   participant_validateKey--&gt;&gt;participant_normalizeConfig: return
+  participant_normalizeConfig-&gt;&gt;participant_validateUrl: validateUrl()
+  participant_validateUrl--&gt;&gt;participant_normalizeConfig: return
   participant_normalizeConfig--&gt;&gt;participant_createSupabaseDbAdapter: return
   participant_createSupabaseDbAdapter-&gt;&gt;participant_createBaseAdapter: createBaseAdapter()
   participant_createBaseAdapter--&gt;&gt;participant_createSupabaseDbAdapter: return
@@ -1199,10 +1209,10 @@
   participant participant_validateKey as validateKey
   participant participant_validateUrl as validateUrl
   participant_createSupabaseDbAdapter-&gt;&gt;participant_normalizeConfig: normalizeConfig()
-  participant_normalizeConfig-&gt;&gt;participant_validateUrl: validateUrl()
-  participant_validateUrl--&gt;&gt;participant_normalizeConfig: return
   participant_normalizeConfig-&gt;&gt;participant_validateKey: validateKey()
   participant_validateKey--&gt;&gt;participant_normalizeConfig: return
+  participant_normalizeConfig-&gt;&gt;participant_validateUrl: validateUrl()
+  participant_validateUrl--&gt;&gt;participant_normalizeConfig: return
   participant_normalizeConfig--&gt;&gt;participant_createSupabaseDbAdapter: return
   participant_createSupabaseDbAdapter-&gt;&gt;participant_createBaseAdapter: createBaseAdapter()
   participant_createBaseAdapter--&gt;&gt;participant_createSupabaseDbAdapter: return
@@ -1283,59 +1293,59 @@
       <h2>src/adapter.ts</h2>
       <article class="item" data-search="createSupabaseDbAdapter src/adapter.ts ">
     <h3>createSupabaseDbAdapter</h3>
-    <p class="muted"><code>src/adapter.ts:34:1</code></p>
+    <p class="muted"><code>src/adapter.ts:35:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createBaseAdapter src/adapter.ts ">
     <h3>createBaseAdapter</h3>
-    <p class="muted"><code>src/adapter.ts:47:1</code></p>
+    <p class="muted"><code>src/adapter.ts:48:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="deleteRows src/adapter.ts ">
     <h3>deleteRows</h3>
-    <p class="muted"><code>src/adapter.ts:72:1</code></p>
+    <p class="muted"><code>src/adapter.ts:73:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="findRowById src/adapter.ts ">
     <h3>findRowById</h3>
-    <p class="muted"><code>src/adapter.ts:82:1</code></p>
+    <p class="muted"><code>src/adapter.ts:83:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="insertRows src/adapter.ts ">
     <h3>insertRows</h3>
-    <p class="muted"><code>src/adapter.ts:105:1</code></p>
+    <p class="muted"><code>src/adapter.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeConfig src/adapter.ts ">
     <h3>normalizeConfig</h3>
-    <p class="muted"><code>src/adapter.ts:116:1</code></p>
+    <p class="muted"><code>src/adapter.ts:117:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="requestRows src/adapter.ts ">
     <h3>requestRows</h3>
-    <p class="muted"><code>src/adapter.ts:131:1</code></p>
+    <p class="muted"><code>src/adapter.ts:138:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="selectRows src/adapter.ts ">
     <h3>selectRows</h3>
-    <p class="muted"><code>src/adapter.ts:163:1</code></p>
+    <p class="muted"><code>src/adapter.ts:170:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="updateRows src/adapter.ts ">
     <h3>updateRows</h3>
-    <p class="muted"><code>src/adapter.ts:170:1</code></p>
+    <p class="muted"><code>src/adapter.ts:177:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateRequiredFilters src/adapter.ts ">
     <h3>validateRequiredFilters</h3>
-    <p class="muted"><code>src/adapter.ts:183:1</code></p>
+    <p class="muted"><code>src/adapter.ts:190:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createHeaders src/adapter.ts ">
     <h3>createHeaders</h3>
-    <p class="muted"><code>src/adapter.ts:202:1</code></p>
+    <p class="muted"><code>src/adapter.ts:209:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readJsonBody src/adapter.ts ">
     <h3>readJsonBody</h3>
-    <p class="muted"><code>src/adapter.ts:219:1</code></p>
+    <p class="muted"><code>src/adapter.ts:226:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeRecords src/adapter.ts ">
     <h3>normalizeRecords</h3>
-    <p class="muted"><code>src/adapter.ts:229:1</code></p>
+    <p class="muted"><code>src/adapter.ts:236:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/adapter.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/adapter.ts:235:1</code></p>
+    <p class="muted"><code>src/adapter.ts:242:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -1385,23 +1395,27 @@
       <h2>src/errors.ts</h2>
       <article class="item" data-search="createDbError src/errors.ts ">
     <h3>createDbError</h3>
-    <p class="muted"><code>src/errors.ts:3:1</code></p>
+    <p class="muted"><code>src/errors.ts:6:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mapNetworkError src/errors.ts ">
     <h3>mapNetworkError</h3>
-    <p class="muted"><code>src/errors.ts:7:1</code></p>
+    <p class="muted"><code>src/errors.ts:10:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mapHttpError src/errors.ts ">
     <h3>mapHttpError</h3>
-    <p class="muted"><code>src/errors.ts:11:1</code></p>
+    <p class="muted"><code>src/errors.ts:14:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readProviderMessage src/errors.ts ">
     <h3>readProviderMessage</h3>
-    <p class="muted"><code>src/errors.ts:45:1</code></p>
+    <p class="muted"><code>src/errors.ts:56:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="readProviderCode src/errors.ts Reads the PostgREST error code from a provider error body, when present.">
+    <h3>readProviderCode</h3>
+    <p class="muted"><code>src/errors.ts:76:1</code></p>
+    <p>Reads the PostgREST error code from a provider error body, when present.</p>
 </article><article class="item" data-search="isRecord src/errors.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/errors.ts:64:1</code></p>
+    <p class="muted"><code>src/errors.ts:82:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

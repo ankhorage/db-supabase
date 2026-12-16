@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/adapter.ts`
-Source: `src/adapter.ts:34:1`
+Source: `src/adapter.ts:35:1`
 
 ### Signatures
 
@@ -50,7 +50,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:113:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:57:1`
+Source: `src/types.ts:65:1`
 
 ## DbChangeEvent
 
@@ -194,18 +194,25 @@ Source: `src/realtime.ts:37:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:68:1`
+Source: `src/types.ts:76:1`
 
 ## SupabaseDbAdapterOptions
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:40:1`
+Source: `src/types.ts:47:1`
+
+Options for the Supabase database adapter.
+
+`accessToken` is the caller-scoped access token, already verified by the host. When present it is
+sent as the bearer token so Postgres row level security evaluates the caller's identity instead
+of the anonymous role. The anon key remains the `apikey`.
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessToken | property | `string \| undefined` | no |  |
 | anonKey | property | `string` | yes |  |
 | fetch | property | `typeof fetch \| undefined` | no |  |
 | realtime | property | `boolean \| undefined` | no |  |
@@ -217,13 +224,13 @@ Source: `src/types.ts:40:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:69:1`
+Source: `src/types.ts:77:1`
 
 ## SupabaseDbAdminAdapterOptions
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:49:1`
+Source: `src/types.ts:57:1`
 
 ### Members
 

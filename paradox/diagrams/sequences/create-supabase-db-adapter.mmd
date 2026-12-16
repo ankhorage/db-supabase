@@ -6,10 +6,10 @@ sequenceDiagram
   participant participant_validateKey as validateKey
   participant participant_validateUrl as validateUrl
   participant_createSupabaseDbAdapter->>participant_normalizeConfig: normalizeConfig()
-  participant_normalizeConfig->>participant_validateUrl: validateUrl()
-  participant_validateUrl-->>participant_normalizeConfig: return
   participant_normalizeConfig->>participant_validateKey: validateKey()
   participant_validateKey-->>participant_normalizeConfig: return
+  participant_normalizeConfig->>participant_validateUrl: validateUrl()
+  participant_validateUrl-->>participant_normalizeConfig: return
   participant_normalizeConfig-->>participant_createSupabaseDbAdapter: return
   participant_createSupabaseDbAdapter->>participant_createBaseAdapter: createBaseAdapter()
   participant_createBaseAdapter-->>participant_createSupabaseDbAdapter: return

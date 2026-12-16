@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.0.14",
+      "value": "v2.1.0",
       "color": "cb3837"
     },
     {
@@ -76,7 +76,7 @@
       "severity": "warning",
       "message": "Exported function createSupabaseDbAdapter has no documentation description.",
       "sourcePath": "src/adapter.ts",
-      "line": 34
+      "line": 35
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -226,7 +226,7 @@
       "modulePath": "src/adapter.ts",
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -388,7 +388,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 57,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -882,7 +882,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 68,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -896,7 +896,7 @@
     {
       "name": "SupabaseDbAdapterOptions",
       "title": null,
-      "description": null,
+      "description": "Options for the Supabase database adapter.\n\n`accessToken` is the caller-scoped access token, already verified by the host. When present it is\nsent as the bearer token so Postgres row level security evaluates the caller's identity instead\nof the anonymous role. The anon key remains the `apikey`.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -904,7 +904,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 40,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -915,6 +915,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "accessToken",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "anonKey",
           "kind": "property",
@@ -971,7 +978,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 69,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -993,7 +1000,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 49,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -1161,7 +1168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -1172,7 +1179,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -1183,7 +1190,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -1194,7 +1201,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 82,
+        "line": 83,
         "column": 1
       }
     },
@@ -1205,7 +1212,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -1216,7 +1223,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -1227,7 +1234,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 131,
+        "line": 138,
         "column": 1
       }
     },
@@ -1238,7 +1245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 163,
+        "line": 170,
         "column": 1
       }
     },
@@ -1249,7 +1256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 170,
+        "line": 177,
         "column": 1
       }
     },
@@ -1260,7 +1267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 183,
+        "line": 190,
         "column": 1
       }
     },
@@ -1271,7 +1278,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 202,
+        "line": 209,
         "column": 1
       }
     },
@@ -1282,7 +1289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 219,
+        "line": 226,
         "column": 1
       }
     },
@@ -1293,7 +1300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 229,
+        "line": 236,
         "column": 1
       }
     },
@@ -1304,7 +1311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/adapter.ts",
-        "line": 235,
+        "line": 242,
         "column": 1
       }
     },
@@ -1414,7 +1421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/errors.ts",
-        "line": 3,
+        "line": 6,
         "column": 1
       }
     },
@@ -1425,7 +1432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/errors.ts",
-        "line": 7,
+        "line": 10,
         "column": 1
       }
     },
@@ -1436,7 +1443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/errors.ts",
-        "line": 11,
+        "line": 14,
         "column": 1
       }
     },
@@ -1447,7 +1454,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/errors.ts",
-        "line": 45,
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProviderCode",
+      "description": "Reads the PostgREST error code from a provider error body, when present.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/errors.ts",
+        "line": 76,
         "column": 1
       }
     },
@@ -1458,7 +1476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/errors.ts",
-        "line": 64,
+        "line": 82,
         "column": 1
       }
     },
@@ -1908,14 +1926,14 @@
       },
       {
         "fromSymbol": "normalizeConfig",
-        "toSymbol": "validateUrl",
-        "callExpression": "validateUrl",
+        "toSymbol": "validateKey",
+        "callExpression": "validateKey",
         "sourcePath": "src/adapter.ts"
       },
       {
         "fromSymbol": "normalizeConfig",
-        "toSymbol": "validateKey",
-        "callExpression": "validateKey",
+        "toSymbol": "validateUrl",
+        "callExpression": "validateUrl",
         "sourcePath": "src/adapter.ts"
       },
       {
@@ -2141,7 +2159,19 @@
         "sourcePath": "src/errors.ts"
       },
       {
+        "fromSymbol": "mapHttpError",
+        "toSymbol": "readProviderCode",
+        "callExpression": "readProviderCode",
+        "sourcePath": "src/errors.ts"
+      },
+      {
         "fromSymbol": "readProviderMessage",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/errors.ts"
+      },
+      {
+        "fromSymbol": "readProviderCode",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/errors.ts"

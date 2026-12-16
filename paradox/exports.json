@@ -10,7 +10,7 @@
     "modulePath": "src/adapter.ts",
     "sourceLocation": {
       "filePath": "src/adapter.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -172,7 +172,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 57,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -666,7 +666,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 68,
+      "line": 76,
       "column": 1
     },
     "exportPaths": [
@@ -680,7 +680,7 @@
   {
     "name": "SupabaseDbAdapterOptions",
     "title": null,
-    "description": null,
+    "description": "Options for the Supabase database adapter.\n\n`accessToken` is the caller-scoped access token, already verified by the host. When present it is\nsent as the bearer token so Postgres row level security evaluates the caller's identity instead\nof the anonymous role. The anon key remains the `apikey`.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -688,7 +688,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 40,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -699,6 +699,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessToken",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "anonKey",
         "kind": "property",
@@ -755,7 +762,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 69,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -777,7 +784,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 49,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
