@@ -37,9 +37,17 @@ export interface SupabaseRealtimePayload {
   table?: string;
 }
 
+/***
+ * Options for the Supabase database adapter.
+ *
+ * `accessToken` is the caller-scoped access token, already verified by the host. When present it is
+ * sent as the bearer token so Postgres row level security evaluates the caller's identity instead
+ * of the anonymous role. The anon key remains the `apikey`.
+ */
 export interface SupabaseDbAdapterOptions {
   readonly anonKey: string;
   readonly url: string;
+  readonly accessToken?: string;
   readonly fetch?: typeof fetch;
   readonly realtime?: boolean;
   readonly realtimeClient?: SupabaseRealtimeClient;

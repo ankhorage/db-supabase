@@ -17,6 +17,7 @@ import type { SupabaseDbAdapter, SupabaseDbAdapterOptions } from './types.js';
 import { validateFilters, validateKey, validateUrl } from './validation.js';
 
 interface NormalizedConfig {
+  readonly accessToken: string;
   readonly anonKey: string;
   readonly fetch: typeof fetch;
   readonly realtime: boolean;
@@ -118,9 +119,15 @@ function normalizeConfig(options: SupabaseDbAdapterOptions): NormalizedConfig {
   if (typeof fetchImplementation !== 'function') {
     throw new TypeError('A fetch implementation is required to use Supabase Database.');
   }
+  const anonKey = validateKey(options.anonKey, 'Supabase anon key');
   return {
     url: validateUrl(options.url),
-    anonKey: validateKey(options.anonKey, 'Supabase anon key'),
+    anonKey,
+    // Without a caller token the anon key authorizes the request, as before.
+    accessToken:
+      options.accessToken === undefined
+        ? anonKey
+        : validateKey(options.accessToken, 'Supabase access token'),
     schema: options.schema ?? 'public',
     fetch: fetchImplementation,
     realtime: options.realtime ?? false,
@@ -205,7 +212,7 @@ function createHeaders(
 ): Headers {
   const headers = new Headers(existingHeaders);
   headers.set('apikey', config.anonKey);
-  headers.set('Authorization', `Bearer ${config.anonKey}`);
+  headers.set('Authorization', `Bearer ${config.accessToken}`);
   headers.set('Accept', 'application/json');
   headers.set('Content-Type', 'application/json');
   headers.set('Prefer', 'return=representation');
