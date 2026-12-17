@@ -59,9 +59,10 @@ type IssuerResult = Awaited<ReturnType<SupabaseOperationAccessTokenIssuer>>;
  * Principal, action and resource identities are bound verbatim. Values that are empty or carry
  * surrounding whitespace or control characters are rejected rather than normalized.
  *
- * @security Anything other than an explicit `allow` issues no credential. The signer is the only
- * holder of signing authority, and its output is rejected unless it signs exactly the requested
- * claims with a real signature algorithm.
+ * Anything other than an explicit `allow` issues no credential. The signer is the only holder of
+ * signing authority, and its output is rejected unless it signs exactly the requested claims with
+ * a real signature algorithm.
+ * @security access-token.test.ts#issues no credential and never calls the signer for a deny decision
  */
 export function createSupabaseOperationAccessTokenIssuer(
   options: SupabaseOperationAccessTokenIssuerOptions,
