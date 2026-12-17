@@ -4,6 +4,7 @@ export { createSupabaseDbAdminAdapter } from './admin.js';
 export { normalizeRealtimeEvent } from './realtime.js';
 export type {
   DbAdminSqlExecutionResult,
+  DbAdminSqlQueryResult,
   SupabaseDbAdapter,
   SupabaseDbAdapterOptions,
   SupabaseDbAdminAdapter,
@@ -23,7 +24,9 @@ export type {
   DbChangeEvent,
   DbChangeKind,
   DbChangeListener,
+  DbCollectionConflict,
   DbCollectionDefinition,
+  DbCollectionProvisioning,
   DbCollectionReference,
   DbCollectionSubscriptionInput,
   DbFieldDefinition,
