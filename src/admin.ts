@@ -17,6 +17,24 @@ interface NormalizedAdminConfig {
   readonly serviceRoleKey?: string;
 }
 
+/***
+ * Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
+ * collection administration.
+ *
+ * @readme
+ * The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,
+ * `deleteCollection` and the SQL generators `generateCreateCollectionSql` and
+ * `generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and
+ * invalid input returns a failed `DbAdminResult` instead of SQL.
+ *
+ * By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
+ * result carries the statement for the schema owner to review and apply. Direct execution is
+ * explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
+ * reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
+ * failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
+ * not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
+ * server-side composition only.
+ */
 export function createSupabaseDbAdminAdapter(
   options: SupabaseDbAdminAdapterOptions,
 ): DbAdminAdapter {

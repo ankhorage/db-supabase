@@ -34,6 +34,20 @@ export function createRealtimeApi(config: RealtimeApiConfig): DbRealtimeAdapter[
   };
 }
 
+/***
+ * Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.
+ *
+ * @readme
+ * Realtime subscriptions are optional and exposed only when the adapter is created with
+ * `realtime: true` and a `realtimeClient`. Listeners registered through
+ * `subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values
+ * produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`
+ * record, and `previousRecord` is present only when the provider sent the old row.
+ *
+ * `normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns
+ * `null` for event types other than insert, update and delete, and falls back to the supplied
+ * table and schema when the payload omits them.
+ */
 export function normalizeRealtimeEvent<TRecord extends object = DbRecord>(
   payload: SupabaseRealtimePayload,
   fallbackTable: string,
