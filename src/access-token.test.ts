@@ -1,5 +1,3 @@
-import { createHmac } from 'node:crypto';
-
 import { expect, test } from 'bun:test';
 
 import type { AuthorizationDecisionRequest } from '@ankhorage/contracts/authorization';
@@ -19,6 +17,23 @@ function decode(segment: string): unknown {
   return parsed;
 }
 
+async function verifySignature(signingInput: string, signature: string): Promise<boolean> {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { hash: 'SHA-256', name: 'HMAC' },
+    false,
+    ['verify'],
+  );
+  return crypto.subtle.verify(
+    'HMAC',
+    key,
+    Buffer.from(signature, 'base64url'),
+    encoder.encode(signingInput),
+  );
+}
+
 test('issues a signed, operation-scoped, short-lived token for an explicit allow', async () => {
   const result = await issueSupabaseOperationAccessToken({
     request,
@@ -30,9 +45,7 @@ test('issues a signed, operation-scoped, short-lived token for an explicit allow
   if (!result.ok) throw new Error('expected token');
   const [header = '', payload = '', signature = ''] = result.data.accessToken.split('.');
   expect(decode(header)).toEqual({ alg: 'HS256', typ: 'JWT' });
-  expect(createHmac('sha256', secret).update(`${header}.${payload}`).digest('base64url')).toBe(
-    signature,
-  );
+  expect(await verifySignature(`${header}.${payload}`, signature)).toBe(true);
   const claims = decode(payload);
   expect(claims).toMatchObject({
     aud: 'authenticated',
