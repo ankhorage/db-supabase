@@ -112,7 +112,7 @@ Security tests: `access-token.test.ts#issues no credential and never calls the s
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:125:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:127:1`
 
 ### Members
 
@@ -128,7 +128,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:125:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:113:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:115:1`
 
 ## DbAdminSqlExecutionResult
 
@@ -140,7 +140,7 @@ Source: `src/types.ts:70:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:72:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:74:1`
 
 ### Members
 
@@ -157,19 +157,19 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:72:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:71:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:73:1`
 
 ## DbChangeListener
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:80:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:82:1`
 
 ## DbCollectionDefinition
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:103:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:105:1`
 
 ### Members
 
@@ -184,7 +184,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:103:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:109:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:111:1`
 
 ### Members
 
@@ -197,13 +197,13 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:109:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:84:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:86:1`
 
 ## DbFieldDefinition
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:96:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:98:1`
 
 ### Members
 
@@ -219,13 +219,13 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:96:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:95:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:97:1`
 
 ## DbRealtimeAdapter
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:89:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:91:1`
 
 ### Members
 
@@ -237,7 +237,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:89:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:85:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:87:1`
 
 ### Members
 
@@ -252,7 +252,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:85:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:81:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:83:1`
 
 ### Members
 
