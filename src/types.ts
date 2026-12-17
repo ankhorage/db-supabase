@@ -65,6 +65,7 @@ export interface SupabaseDbAdminAdapterOptions {
   readonly schema?: string;
   readonly serviceRoleKey?: string;
   readonly executeSql?: (sql: string) => Promise<DbAdminSqlExecutionResult>;
+  readonly querySql?: (sql: string) => Promise<DbAdminSqlQueryResult>;
 }
 
 export type DbAdminSqlExecutionResult =
@@ -77,6 +78,24 @@ export type DbAdminSqlExecutionResult =
   | {
       readonly ok: true;
     };
+
+/***
+ * Outcome of a read-only schema introspection query run by the host.
+ *
+ * The host executes the statement with privileges that can read the Postgres catalogs and returns
+ * each row as an object keyed by column name.
+ */
+export type DbAdminSqlQueryResult =
+  | {
+      readonly error: DbAdminSqlExecutionResultError;
+      readonly ok: false;
+    }
+  | {
+      readonly ok: true;
+      readonly rows: readonly Readonly<Record<string, unknown>>[];
+    };
+
+type DbAdminSqlExecutionResultError = Extract<DbAdminSqlExecutionResult, { ok: false }>['error'];
 
 export type SupabaseDbAdapter = DbAdapter & Partial<DbRealtimeAdapter>;
 export type SupabaseDbAdminAdapter = DbAdminAdapter;

@@ -6,6 +6,7 @@ import type {
   DbFieldDefinition,
 } from '@ankhorage/contracts/db';
 
+import { provisionCollection } from './collection-provisioning.js';
 import type { SupabaseDbAdminAdapterOptions } from './types.js';
 import { quoteIdentifier, validateKey, validateUrl } from './validation.js';
 
@@ -14,6 +15,7 @@ interface NormalizedAdminConfig {
   readonly schema: string;
   readonly url: string;
   readonly executeSql?: SupabaseDbAdminAdapterOptions['executeSql'];
+  readonly querySql?: SupabaseDbAdminAdapterOptions['querySql'];
   readonly serviceRoleKey?: string;
 }
 
@@ -29,9 +31,15 @@ interface NormalizedAdminConfig {
  *
  * By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
  * result carries the statement for the schema owner to review and apply. Direct execution is
- * explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
- * reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
- * failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
+ * explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports
+ * the outcome as a `DbAdminSqlExecutionResult`, a read-only `querySql` function that returns
+ * catalog rows as a `DbAdminSqlQueryResult`, and a `serviceRoleKey`. Without them the failed result
+ * reports `execution_not_configured`, `introspection_not_configured` or `missing_service_role_key`.
+ *
+ * `createCollection` introspects the live schema and reports a verified `provisioning` status:
+ * `created` after the new collection was re-read and matches, `compatible` for an existing
+ * collection that satisfies the definition, `incompatible` with its conflicts when it does not, and
+ * `failed` for any other problem. Existing collections are never altered or dropped. The adapter does
  * not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
  * server-side composition only.
  */
@@ -43,7 +51,8 @@ export function createSupabaseDbAdminAdapter(
   return {
     capabilities: {
       schemaGeneration: true,
-      directExecution: config.execute && config.executeSql !== undefined,
+      directExecution:
+        config.execute && config.executeSql !== undefined && config.querySql !== undefined,
     },
 
     async createCollection(input: DbCollectionDefinition): Promise<DbAdminResult> {
@@ -53,7 +62,7 @@ export function createSupabaseDbAdminAdapter(
         return generated;
       }
 
-      return executeSql(config, generated.sql ?? '');
+      return provisionWithConfig(config, input, generated.sql ?? '');
     },
 
     async deleteCollection(input: DbCollectionReference): Promise<DbAdminResult> {
@@ -82,6 +91,7 @@ function normalizeAdminConfig(options: SupabaseDbAdminAdapterOptions): Normalize
     schema: options.schema ?? 'public',
     execute: options.execute ?? false,
     executeSql: options.executeSql,
+    querySql: options.querySql,
   };
 
   if (options.serviceRoleKey === undefined) {
@@ -138,6 +148,46 @@ function generateDeleteCollectionSql(
   } catch (error) {
     return createAdminError('validation_error', 'Invalid collection name.', error);
   }
+}
+
+/***
+ * Verifies and provisions a collection once the host callbacks and credential are present.
+ *
+ * Execution without a `querySql` introspection callback is refused, so a collection is never
+ * reported as provisioned without verification.
+ */
+async function provisionWithConfig(
+  config: NormalizedAdminConfig,
+  input: DbCollectionDefinition,
+  sql: string,
+): Promise<DbAdminResult> {
+  if (config.executeSql === undefined) {
+    return createAdminError(
+      'execution_not_configured',
+      'Schema execution requires an executeSql callback.',
+    );
+  }
+
+  if (config.serviceRoleKey === undefined) {
+    return createAdminError(
+      'missing_service_role_key',
+      'Schema execution requires a service role key in privileged environments only.',
+    );
+  }
+
+  if (config.querySql === undefined) {
+    return createAdminError(
+      'introspection_not_configured',
+      'Verified collection provisioning requires a querySql callback.',
+    );
+  }
+
+  return provisionCollection(
+    { executeSql: config.executeSql, querySql: config.querySql },
+    input,
+    config.schema,
+    sql,
+  );
 }
 
 async function executeSql(config: NormalizedAdminConfig, sql: string): Promise<DbAdminResult> {
