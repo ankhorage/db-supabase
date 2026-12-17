@@ -1,3 +1,4 @@
+export { AUTHORIZATION_CLAIM, issueSupabaseOperationAccessToken } from './access-token.js';
 export { createSupabaseDbAdapter } from './adapter.js';
 export { createSupabaseDbAdminAdapter } from './admin.js';
 export { normalizeRealtimeEvent } from './realtime.js';
@@ -7,6 +8,8 @@ export type {
   SupabaseDbAdapterOptions,
   SupabaseDbAdminAdapter,
   SupabaseDbAdminAdapterOptions,
+  SupabaseOperationAccessToken,
+  SupabaseOperationAccessTokenOptions,
   SupabaseRealtimeClient,
   SupabaseRealtimePayload,
 } from './types.js';

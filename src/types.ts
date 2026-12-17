@@ -1,4 +1,8 @@
 import type {
+  AuthorizationDecision,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
+import type {
   DbAdapter,
   DbAdminAdapter,
   DbAdminResult,
@@ -75,3 +79,23 @@ export type DbAdminSqlExecutionResult =
 
 export type SupabaseDbAdapter = DbAdapter & Partial<DbRealtimeAdapter>;
 export type SupabaseDbAdminAdapter = DbAdminAdapter;
+
+/***
+ * Input for issuing an operation-scoped access token at a trusted execution boundary.
+ *
+ * `request` and `decision` are the published authorization request and explicit decision, resolved
+ * by the trusted host. `jwtSecret` is the Supabase project JWT secret and must stay server-side.
+ */
+export interface SupabaseOperationAccessTokenOptions {
+  readonly decision: AuthorizationDecision;
+  readonly jwtSecret: string;
+  readonly request: AuthorizationDecisionRequest;
+  readonly now?: () => number;
+  readonly ttlSeconds?: number;
+}
+
+/** A short-lived access token and its expiry in seconds since the Unix epoch. */
+export interface SupabaseOperationAccessToken {
+  readonly accessToken: string;
+  readonly expiresAt: number;
+}
