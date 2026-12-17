@@ -32,6 +32,27 @@ interface DbFindByIdSuccessResult<TRecord extends object> {
   readonly ok: true;
 }
 
+/***
+ * Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the
+ * Supabase REST API.
+ *
+ * @readme
+ * The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:
+ * `select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as
+ * `DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`
+ * whose failures are mapped into the shared database error codes instead of raw provider errors.
+ *
+ * Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves
+ * them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a
+ * runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.
+ *
+ * Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the
+ * caller's verified identity so row level security applies, `schema` selects a non-default
+ * Postgres schema, and `fetch` replaces the global implementation. Update and delete require at
+ * least one valid filter and fail with a validation error otherwise. Realtime is optional and
+ * capability-based: pass `realtime: true` together with a `realtimeClient` to expose the
+ * `realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.
+ */
 export function createSupabaseDbAdapter(options: SupabaseDbAdapterOptions): SupabaseDbAdapter {
   const config = normalizeConfig(options);
   const baseAdapter = createBaseAdapter(config);

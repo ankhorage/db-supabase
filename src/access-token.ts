@@ -62,6 +62,14 @@ type IssuerResult = Awaited<ReturnType<SupabaseOperationAccessTokenIssuer>>;
  * Anything other than an explicit `allow` issues no credential. The signer is the only holder of
  * signing authority, and its output is rejected unless it signs exactly the requested claims with
  * a real signature algorithm.
+ *
+ * @readme
+ * Use the issuer at the trusted host boundary to give one operation a short-lived credential. It
+ * issues a token only for an explicit `allow` authorization decision and binds the exact action and
+ * resource into the `ankh_authz` claim, which row level security policies must require. The
+ * technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime
+ * is short by default, and this package never holds a signing secret. Pass the returned
+ * `accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential.
  * @security access-token.test.ts#issues no credential and never calls the signer for a deny decision
  */
 export function createSupabaseOperationAccessTokenIssuer(
