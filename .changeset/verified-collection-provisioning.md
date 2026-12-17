@@ -1,5 +1,5 @@
 ---
-'@ankhorage/db-supabase': major
+'@ankhorage/db-supabase': minor
 ---
 
-`createCollection` now reports a verified `DbAdminResult.provisioning` outcome (`created`, `compatible`, `incompatible`, `failed`) from Contracts 29.9.0. Direct execution requires a new host-owned `querySql` callback for read-only schema introspection; without it `createCollection` fails with `introspection_not_configured` and `capabilities.directExecution` is `false`. Existing collections are compared and never altered.
+`createCollection` reports a verified `DbAdminResult.provisioning` outcome (`created`, `compatible`, `incompatible`, `failed`) from Contracts 29.9.0 when the host supplies a read-only `querySql` introspection callback. Without `querySql`, `executeSql` keeps executing the generated SQL as an unverified path without `provisioning`, and `capabilities.directExecution` and `deleteCollection` are unchanged. Existing collections are compared and never altered.

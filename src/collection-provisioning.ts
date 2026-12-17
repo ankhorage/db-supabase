@@ -23,6 +23,11 @@ interface ExistingColumn {
   readonly notNull: boolean;
 }
 
+type QueryRows = Pick<Extract<DbAdminSqlQueryResult, { ok: true }>, 'rows'>;
+
+type HostOutcome<TSuccess extends object = object> =
+  { readonly error: DbAdapterError; readonly ok: false } | ({ readonly ok: true } & TSuccess);
+
 type Introspection =
   | { readonly columns: readonly ExistingColumn[]; readonly ok: true }
   | { readonly error: DbAdapterError; readonly ok: false };
@@ -62,7 +67,7 @@ export async function provisionCollection(
     return classifyExisting(sql, before.columns, input);
   }
 
-  const execution = await host.executeSql(sql);
+  const execution = await runExecution(host, sql);
 
   if (!execution.ok) {
     return failed(execution.error);
@@ -98,7 +103,7 @@ function classifyExisting(
   const conflicts = findConflicts(columns, input);
 
   if (conflicts.length === 0) {
-    return { ok: true, sql, executed: false, provisioning: { status: 'compatible' } };
+    return { ok: true, sql, executed: true, provisioning: { status: 'compatible' } };
   }
 
   return {
@@ -119,6 +124,38 @@ function failed(error: DbAdapterError): DbAdminResult {
 }
 
 /***
+ * Runs the host execution callback, mapping a rejection to a failed outcome.
+ */
+async function runExecution(host: ProvisioningHost, sql: string): Promise<HostOutcome> {
+  try {
+    return await host.executeSql(sql);
+  } catch (cause) {
+    return {
+      ok: false,
+      error: { code: 'execution_failed', message: 'The executeSql callback was rejected.', cause },
+    };
+  }
+}
+
+/***
+ * Runs the host query callback, mapping a rejection to a failed outcome.
+ */
+async function runQuery(host: ProvisioningHost, sql: string): Promise<HostOutcome<QueryRows>> {
+  try {
+    return await host.querySql(sql);
+  } catch (cause) {
+    return {
+      ok: false,
+      error: {
+        code: 'introspection_failed',
+        message: 'The querySql callback was rejected.',
+        cause,
+      },
+    };
+  }
+}
+
+/***
  * Reads the live columns of a collection through the host query callback.
  */
 async function introspect(
@@ -126,7 +163,7 @@ async function introspect(
   schema: string,
   table: string,
 ): Promise<Introspection> {
-  const result = await host.querySql(buildIntrospectionSql(schema, table));
+  const result = await runQuery(host, buildIntrospectionSql(schema, table));
 
   if (!result.ok) {
     return { ok: false, error: result.error };
@@ -155,7 +192,7 @@ function buildIntrospectionSql(schema: string, table: string): string {
   const schemaLiteral = quoteLiteral(unquote(quoteIdentifier(schema)));
   const tableLiteral = quoteLiteral(unquote(quoteIdentifier(table)));
   const indexed = (kind: string): string =>
-    `exists (select 1 from pg_index i where i.indrelid = c.oid and i.indnatts = 1 and ${kind} and a.attnum = any (i.indkey))`;
+    `exists (select 1 from pg_index i where i.indrelid = c.oid and i.indnatts = 1 and i.indisvalid and i.indpred is null and i.indexprs is null and ${kind} and a.attnum = any (i.indkey))`;
 
   return [
     'select a.attname as column_name,',
@@ -225,9 +262,11 @@ function findConflicts(
   const primaryKey = input.primaryKey ?? 'id';
   const primaryKeyDeclared = input.fields.some((field) => field.name === primaryKey);
   const implicitKey = primaryKeyDeclared ? [] : [implicitPrimaryKeyConflict(byName, primaryKey)];
+  const declaredKey = primaryKeyDeclared ? [declaredPrimaryKeyConflict(byName, primaryKey)] : [];
 
   return [
     ...implicitKey,
+    ...declaredKey,
     ...input.fields.flatMap((field) => fieldConflicts(byName.get(field.name), field)),
   ].filter((conflict) => conflict !== undefined);
 }
@@ -253,6 +292,20 @@ function implicitPrimaryKeyConflict(
   }
 
   return undefined;
+}
+
+/***
+ * Checks that the declared primary key field is the live primary key column.
+ */
+function declaredPrimaryKeyConflict(
+  byName: ReadonlyMap<string, ExistingColumn>,
+  primaryKey: string,
+): DbCollectionConflict | undefined {
+  const column = byName.get(primaryKey);
+
+  return column === undefined || column.isPrimary
+    ? undefined
+    : { field: primaryKey, message: `Column "${primaryKey}" must be the primary key.` };
 }
 
 /***
@@ -299,7 +352,7 @@ function defaultMatches(
     return true;
   }
 
-  const normalized = existing === null ? null : existing.replace(/::[a-z0-9_ ]+(\[\])?$/i, '');
+  const normalized = existing === null ? null : normalizeDefault(existing);
 
   if (expected === null) {
     return normalized === null || normalized.toUpperCase() === 'NULL';
@@ -311,4 +364,24 @@ function defaultMatches(
 
   // Postgres renders some numeric literals quoted, for example negative numbers.
   return normalized?.replace(/^'(.*)'$/, '$1') === String(expected);
+}
+
+/***
+ * Normalizes a Postgres default expression: removes redundant parentheses and trailing casts, and
+ * rewrites an escape string literal (`E'...'`) to a plain quoted literal.
+ */
+function normalizeDefault(expression: string): string {
+  const trimmed = expression.trim();
+  const uncast = trimmed.replace(/(?:::[a-z0-9_ ]+(?:\[\])?)+$/i, '').trim();
+  const unwrapped = /^\((.*)\)$/s.test(uncast) ? uncast.slice(1, -1).trim() : uncast;
+  const escaped = /^E'(.*)'$/s.exec(unwrapped);
+
+  return escaped === null ? unwrapped : `'${unescapeBackslashes(escaped[1] ?? '')}'`;
+}
+
+/***
+ * Resolves backslash escapes of an escape string literal body.
+ */
+function unescapeBackslashes(body: string): string {
+  return body.replace(/\\(.)/gs, '$1');
 }
