@@ -76,3 +76,24 @@ test('rejects invalid collection names', () => {
   expect(result.ok).toBe(false);
   expect(result.ok === false ? result.error.code : '').toBe('validation_error');
 });
+
+test('generates a primary key constraint for a declared key field', () => {
+  const adapter = createSupabaseDbAdminAdapter({
+    url: 'https://example.supabase.co',
+    serviceRoleKey: 'service-role',
+  });
+
+  const result = adapter.generateCreateCollectionSql({
+    name: 'posts',
+    primaryKey: 'slug',
+    fields: [
+      { name: 'slug', type: 'text', unique: true },
+      { name: 'title', type: 'text' },
+    ],
+  });
+  const sql = result.ok ? result.sql : '';
+
+  expect(sql).toContain('"slug" text primary key');
+  expect(sql).not.toContain('uuid primary key');
+  expect(sql).not.toContain('"slug" text unique');
+});

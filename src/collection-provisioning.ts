@@ -376,12 +376,39 @@ function normalizeDefault(expression: string): string {
   const unwrapped = /^\((.*)\)$/s.test(uncast) ? uncast.slice(1, -1).trim() : uncast;
   const escaped = /^E'(.*)'$/s.exec(unwrapped);
 
-  return escaped === null ? unwrapped : `'${unescapeBackslashes(escaped[1] ?? '')}'`;
+  return escaped === null ? unwrapped : quoteLiteral(unescapeBackslashes(escaped[1] ?? ''));
 }
 
 /***
- * Resolves backslash escapes of an escape string literal body.
+ * Decodes the body of an escape string literal and re-quotes it as a plain SQL literal.
+ *
+ * Handles the Postgres escapes `\b \f \n \r \t`, octal `\ooo`, `\xhh`, `\uXXXX`, `\UXXXXXXXX`,
+ * doubled quotes, and any other escaped character, which stands for itself.
  */
 function unescapeBackslashes(body: string): string {
-  return body.replace(/\\(.)/gs, '$1');
+  const escapes: Readonly<Record<string, string>> = {
+    b: '\b',
+    f: '\f',
+    n: '\n',
+    r: '\r',
+    t: '\t',
+  };
+  return body.replace(
+    /''|\\(?:([0-7]{1,3})|x([0-9a-fA-F]{1,2})|u([0-9a-fA-F]{4})|U([0-9a-fA-F]{8})|(.))/gs,
+    (match, octal?: string, hex?: string, unicode?: string, wide?: string, other?: string) => {
+      if (match === "''") {
+        return "'";
+      }
+
+      const code = octal ?? hex ?? unicode ?? wide;
+
+      if (code !== undefined) {
+        const radix = octal === undefined ? 16 : 8;
+
+        return String.fromCodePoint(Number.parseInt(code, radix));
+      }
+
+      return escapes[other ?? ''] ?? other ?? '';
+    },
+  );
 }

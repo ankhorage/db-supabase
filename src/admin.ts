@@ -112,7 +112,7 @@ function generateCreateCollectionSql(
     const schema = quoteIdentifier(input.schema ?? defaultSchema);
     const table = quoteIdentifier(input.name);
     const primaryKey = input.primaryKey ?? 'id';
-    const fields = input.fields.map((field) => formatField(field));
+    const fields = input.fields.map((field) => formatField(field, field.name === primaryKey));
     const primaryKeyFieldExists = input.fields.some((field) => field.name === primaryKey);
     const columns = primaryKeyFieldExists
       ? fields
@@ -234,14 +234,15 @@ async function executeSql(config: NormalizedAdminConfig, sql: string): Promise<D
   };
 }
 
-function formatField(field: DbFieldDefinition): string {
+function formatField(field: DbFieldDefinition, isPrimaryKey: boolean): string {
   const name = quoteIdentifier(field.name);
   const type = mapFieldType(field.type);
   const required = field.required === true ? ' not null' : '';
-  const unique = field.unique === true ? ' unique' : '';
+  // A primary key is already unique, so a declared key field gets `primary key` instead.
+  const key = isPrimaryKey ? ' primary key' : field.unique === true ? ' unique' : '';
   const defaultValue = formatDefaultValue(field.defaultValue);
 
-  return `${name} ${type}${required}${unique}${defaultValue}`;
+  return `${name} ${type}${required}${key}${defaultValue}`;
 }
 
 function mapFieldType(type: DbFieldDefinition['type']): string {
