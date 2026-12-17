@@ -41,7 +41,7 @@ capability-based: pass `realtime: true` together with a `realtimeClient` to expo
 
 Kind: `function`
 Module: `src/admin.ts`
-Source: `src/admin.ts:38:1`
+Source: `src/admin.ts:47:1`
 
 Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
 collection administration.
@@ -53,11 +53,18 @@ invalid input returns a failed `DbAdminResult` instead of SQL.
 
 By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
 result carries the statement for the schema owner to review and apply. Direct execution is
-explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
-reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
-failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
-not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
-server-side composition only.
+explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports
+the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed
+result reports `execution_not_configured` or `missing_service_role_key`.
+
+When the host also supplies a read-only `querySql` function that returns catalog rows as a
+`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified
+`provisioning` status: `created` after the new collection was re-read and matches, `compatible`
+for an existing collection that satisfies the definition, `incompatible` with its conflicts when
+it does not, and `failed` for any other problem, including a rejected host callback. Without
+`querySql` the statement is executed unverified and the result carries no `provisioning`.
+Existing collections are never altered or dropped. The adapter does not provision projects,
+credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.
 
 ### Signatures
 
@@ -134,7 +141,18 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:149:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:70:1`
+Source: `src/types.ts:71:1`
+
+## DbAdminSqlQueryResult
+
+Kind: `unknown`
+Module: `src/types.ts`
+Source: `src/types.ts:88:1`
+
+Outcome of a read-only schema introspection query run by the host.
+
+The host executes the statement with privileges that can read the Postgres catalogs and returns
+each row as an object keyed by column name.
 
 ## DbChangeEvent
 
@@ -165,6 +183,19 @@ Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
 Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:82:1`
 
+## DbCollectionConflict
+
+Kind: `type`
+Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:116:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| field | property | `string \| undefined` | no |  |
+| message | property | `string` | yes |  |
+
 ## DbCollectionDefinition
 
 Kind: `type`
@@ -179,6 +210,12 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:105:1`
 | name | property | `string` | yes |  |
 | primaryKey | property | `string \| undefined` | no |  |
 | schema | property | `string \| undefined` | no |  |
+
+## DbCollectionProvisioning
+
+Kind: `unknown`
+Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:133:1`
 
 ## DbCollectionReference
 
@@ -290,7 +327,7 @@ table and schema when the payload omits them.
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:81:1`
+Source: `src/types.ts:100:1`
 
 ## SupabaseDbAdapterOptions
 
@@ -320,7 +357,7 @@ of the anonymous role. The anon key remains the `apikey`.
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:82:1`
+Source: `src/types.ts:101:1`
 
 ## SupabaseDbAdminAdapterOptions
 
@@ -334,6 +371,7 @@ Source: `src/types.ts:62:1`
 | --- | --- | --- | --- | --- |
 | execute | property | `boolean \| undefined` | no |  |
 | executeSql | property | `((sql: string) => Promise<DbAdminSqlExecutionResult>) \| undefined` | no |  |
+| querySql | property | `((sql: string) => Promise<DbAdminSqlQueryResult>) \| undefined` | no |  |
 | schema | property | `string \| undefined` | no |  |
 | serviceRoleKey | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
@@ -342,7 +380,7 @@ Source: `src/types.ts:62:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:142:1`
+Source: `src/types.ts:161:1`
 
 ### Members
 
@@ -355,7 +393,7 @@ Source: `src/types.ts:142:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:136:1`
+Source: `src/types.ts:155:1`
 
 Per-call input: the trusted host's authorization request and explicit decision.
 
@@ -373,13 +411,13 @@ the token, so an id that is only unique within one tenant is not sufficient.
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:148:1`
+Source: `src/types.ts:167:1`
 
 ## SupabaseOperationAccessTokenIssuerOptions
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:123:1`
+Source: `src/types.ts:142:1`
 
 Composition-time options for the operation access token issuer.
 
@@ -400,7 +438,7 @@ per call.
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:91:1`
+Source: `src/types.ts:110:1`
 
 Claims the issuer asks a host-owned signer to sign for one allowed operation.
 
@@ -423,7 +461,7 @@ database identity for PostgREST role switching, not an application or business r
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:112:1`
+Source: `src/types.ts:131:1`
 
 Host-owned signer that turns issuer-built claims into a compact signed JWT.
 

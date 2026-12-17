@@ -140,7 +140,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/admin.ts">
       src/admin.ts
-      <small>9 functions</small>
+      <small>11 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/collection-provisioning.ts">
+      src/collection-provisioning.ts
+      <small>18 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/errors.ts">
@@ -172,9 +177,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>31</strong><span class="muted">public exports</span></div>
+        <div><strong>34</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>9</strong><span class="muted">modules</span></div>
+        <div><strong>10</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -197,21 +202,26 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/errors.ts</code>, <code>src/query.ts</code>, <code>src/realtime.ts</code>, <code>src/types.ts</code>, <code>src/validation.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseDbAdapter</code></p>
-  </article><article class="item" data-search="src/admin.ts src/types.ts src/validation.ts createSupabaseDbAdminAdapter">
+  </article><article class="item" data-search="src/admin.ts src/collection-provisioning.ts src/types.ts src/validation.ts createSupabaseDbAdminAdapter">
     <h3>src/admin.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types.ts</code>, <code>src/validation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/collection-provisioning.ts</code>, <code>src/types.ts</code>, <code>src/validation.ts</code></p>
     <p><strong>Exports:</strong> <code>createSupabaseDbAdminAdapter</code></p>
+  </article><article class="item" data-search="src/collection-provisioning.ts src/types.ts src/validation.ts provisionCollection">
+    <h3>src/collection-provisioning.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types.ts</code>, <code>src/validation.ts</code></p>
+    <p><strong>Exports:</strong> <code>provisionCollection</code></p>
   </article><article class="item" data-search="src/errors.ts createDbError mapHttpError mapNetworkError">
     <h3>src/errors.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createDbError</code>, <code>mapHttpError</code>, <code>mapNetworkError</code></p>
-  </article><article class="item" data-search="src/index.ts AUTHORIZATION_CLAIM createSupabaseDbAdapter createSupabaseDbAdminAdapter createSupabaseOperationAccessTokenIssuer DbAdminAdapter DbAdminResult DbAdminSqlExecutionResult DbChangeEvent DbChangeKind DbChangeListener DbCollectionDefinition DbCollectionReference DbCollectionSubscriptionInput DbFieldDefinition DbFieldType DbRealtimeAdapter DbRecordSubscriptionInput DbSubscription normalizeRealtimeEvent SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeClient SupabaseRealtimePayload">
+  </article><article class="item" data-search="src/index.ts AUTHORIZATION_CLAIM createSupabaseDbAdapter createSupabaseDbAdminAdapter createSupabaseOperationAccessTokenIssuer DbAdminAdapter DbAdminResult DbAdminSqlExecutionResult DbAdminSqlQueryResult DbChangeEvent DbChangeKind DbChangeListener DbCollectionConflict DbCollectionDefinition DbCollectionProvisioning DbCollectionReference DbCollectionSubscriptionInput DbFieldDefinition DbFieldType DbRealtimeAdapter DbRecordSubscriptionInput DbSubscription normalizeRealtimeEvent SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeClient SupabaseRealtimePayload">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>AUTHORIZATION_CLAIM</code>, <code>createSupabaseDbAdapter</code>, <code>createSupabaseDbAdminAdapter</code>, <code>createSupabaseOperationAccessTokenIssuer</code>, <code>DbAdminAdapter</code>, <code>DbAdminResult</code>, <code>DbAdminSqlExecutionResult</code>, <code>DbChangeEvent</code>, <code>DbChangeKind</code>, <code>DbChangeListener</code>, <code>DbCollectionDefinition</code>, <code>DbCollectionReference</code>, <code>DbCollectionSubscriptionInput</code>, <code>DbFieldDefinition</code>, <code>DbFieldType</code>, <code>DbRealtimeAdapter</code>, <code>DbRecordSubscriptionInput</code>, <code>DbSubscription</code>, <code>normalizeRealtimeEvent</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
+    <p><strong>Exports:</strong> <code>AUTHORIZATION_CLAIM</code>, <code>createSupabaseDbAdapter</code>, <code>createSupabaseDbAdminAdapter</code>, <code>createSupabaseOperationAccessTokenIssuer</code>, <code>DbAdminAdapter</code>, <code>DbAdminResult</code>, <code>DbAdminSqlExecutionResult</code>, <code>DbAdminSqlQueryResult</code>, <code>DbChangeEvent</code>, <code>DbChangeKind</code>, <code>DbChangeListener</code>, <code>DbCollectionConflict</code>, <code>DbCollectionDefinition</code>, <code>DbCollectionProvisioning</code>, <code>DbCollectionReference</code>, <code>DbCollectionSubscriptionInput</code>, <code>DbFieldDefinition</code>, <code>DbFieldType</code>, <code>DbRealtimeAdapter</code>, <code>DbRecordSubscriptionInput</code>, <code>DbSubscription</code>, <code>normalizeRealtimeEvent</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
   </article><article class="item" data-search="src/query.ts src/validation.ts buildMutationUrl buildSelectUrl">
     <h3>src/query.ts</h3>
     <p class="muted">Referenced module</p>
@@ -222,11 +232,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types.ts</code>, <code>src/validation.ts</code></p>
     <p><strong>Exports:</strong> <code>createRealtimeApi</code>, <code>normalizeRealtimeEvent</code></p>
-  </article><article class="item" data-search="src/types.ts DbAdminSqlExecutionResult SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeChannel SupabaseRealtimeClient SupabaseRealtimePayload">
+  </article><article class="item" data-search="src/types.ts DbAdminSqlExecutionResult DbAdminSqlQueryResult SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeChannel SupabaseRealtimeClient SupabaseRealtimePayload">
     <h3>src/types.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>DbAdminSqlExecutionResult</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeChannel</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
+    <p><strong>Exports:</strong> <code>DbAdminSqlExecutionResult</code>, <code>DbAdminSqlQueryResult</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeChannel</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
   </article><article class="item" data-search="src/validation.ts quoteIdentifier validateFilters validateIdentifier validateKey validateUrl">
     <h3>src/validation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -365,6 +375,33 @@
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
+  </article><article class="item" id="symbol-dbcollectionconflict" data-search="DbCollectionConflict  type node_modules/@ankhorage/contracts/dist/db.d.ts ">
+    <h4>DbCollectionConflict</h4>
+    
+    <p class="muted">type • <code>node_modules/@ankhorage/contracts/dist/db.d.ts:116:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>field</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>message</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
   </article><article class="item" id="symbol-dbcollectiondefinition" data-search="DbCollectionDefinition  type node_modules/@ankhorage/contracts/dist/db.d.ts  DbFieldDefinition">
     <h4>DbCollectionDefinition</h4>
     
@@ -404,6 +441,16 @@
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-dbcollectionprovisioning" data-search="DbCollectionProvisioning  unknown node_modules/@ankhorage/contracts/dist/db.d.ts ">
+    <h4>DbCollectionProvisioning</h4>
+    
+    <p class="muted">unknown • <code>node_modules/@ankhorage/contracts/dist/db.d.ts:133:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
   </article><article class="item" id="symbol-dbcollectionreference" data-search="DbCollectionReference  type node_modules/@ankhorage/contracts/dist/db.d.ts ">
     <h4>DbCollectionReference</h4>
     
@@ -693,10 +740,10 @@ capability-based: pass `realtime: true` together with a `realtimeClient` to expo
             </section>
             <section>
               <h3>src/admin.ts</h3>
-              <article class="item" id="symbol-createsupabasedbadminadapter" data-search="createSupabaseDbAdminAdapter  function src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which&#10;reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the&#10;failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does&#10;not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted&#10;server-side composition only. DbAdminAdapter SupabaseDbAdminAdapterOptions (options: SupabaseDbAdminAdapterOptions) =&gt; DbAdminAdapter">
+              <article class="item" id="symbol-createsupabasedbadminadapter" data-search="createSupabaseDbAdminAdapter  function src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports&#10;the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed&#10;result reports `execution_not_configured` or `missing_service_role_key`.&#10;&#10;When the host also supplies a read-only `querySql` function that returns catalog rows as a&#10;`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified&#10;`provisioning` status: `created` after the new collection was re-read and matches, `compatible`&#10;for an existing collection that satisfies the definition, `incompatible` with its conflicts when&#10;it does not, and `failed` for any other problem, including a rejected host callback. Without&#10;`querySql` the statement is executed unverified and the result carries no `provisioning`.&#10;Existing collections are never altered or dropped. The adapter does not provision projects,&#10;credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only. DbAdminAdapter SupabaseDbAdminAdapterOptions (options: SupabaseDbAdminAdapterOptions) =&gt; DbAdminAdapter">
     <h4>createSupabaseDbAdminAdapter</h4>
     
-    <p class="muted">function • <code>src/admin.ts:38:1</code></p>
+    <p class="muted">function • <code>src/admin.ts:47:1</code></p>
     <p>Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
 collection administration.
 
@@ -707,11 +754,18 @@ invalid input returns a failed `DbAdminResult` instead of SQL.
 
 By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
 result carries the statement for the schema owner to review and apply. Direct execution is
-explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
-reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
-failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
-not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
-server-side composition only.</p>
+explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports
+the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed
+result reports `execution_not_configured` or `missing_service_role_key`.
+
+When the host also supplies a read-only `querySql` function that returns catalog rows as a
+`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified
+`provisioning` status: `created` after the new collection was re-read and matches, `compatible`
+for an existing collection that satisfies the definition, `incompatible` with its conflicts when
+it does not, and `failed` for any other problem, including a rejected host callback. Without
+`querySql` the statement is executed unverified and the result carries no `provisioning`.
+Existing collections are never altered or dropped. The adapter does not provision projects,
+credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">DbAdminAdapter</li><li class="chip">SupabaseDbAdminAdapterOptions</li></ul></div>
@@ -788,8 +842,21 @@ table and schema when the payload omits them.</p>
               <article class="item" id="symbol-dbadminsqlexecutionresult" data-search="DbAdminSqlExecutionResult  unknown src/types.ts ">
     <h4>DbAdminSqlExecutionResult</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:70:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:71:1</code></p>
     
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-dbadminsqlqueryresult" data-search="DbAdminSqlQueryResult  unknown src/types.ts Outcome of a read-only schema introspection query run by the host.&#10;&#10;The host executes the statement with privileges that can read the Postgres catalogs and returns&#10;each row as an object keyed by column name.">
+    <h4>DbAdminSqlQueryResult</h4>
+    
+    <p class="muted">unknown • <code>src/types.ts:88:1</code></p>
+    <p>Outcome of a read-only schema introspection query run by the host.
+
+The host executes the statement with privileges that can read the Postgres catalogs and returns
+each row as an object keyed by column name.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -798,7 +865,7 @@ table and schema when the payload omits them.</p>
   </article><article class="item" id="symbol-supabasedbadapter" data-search="SupabaseDbAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:81:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:100:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -869,21 +936,21 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabasedbadminadapter" data-search="SupabaseDbAdminAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdminAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:82:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:101:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-supabasedbadminadapteroptions" data-search="SupabaseDbAdminAdapterOptions  type src/types.ts  DbAdminSqlExecutionResult">
+  </article><article class="item" id="symbol-supabasedbadminadapteroptions" data-search="SupabaseDbAdminAdapterOptions  type src/types.ts  DbAdminSqlExecutionResult DbAdminSqlQueryResult">
     <h4>SupabaseDbAdminAdapterOptions</h4>
     
     <p class="muted">type • <code>src/types.ts:62:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">DbAdminSqlExecutionResult</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">DbAdminSqlExecutionResult</li><li class="chip">DbAdminSqlQueryResult</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -898,6 +965,12 @@ of the anonymous role. The anon key remains the `apikey`.</p>
             <td><code>executeSql</code></td>
             <td>property</td>
             <td><code>((sql: string) =&gt; Promise&lt;DbAdminSqlExecutionResult&gt;) | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>querySql</code></td>
+            <td>property</td>
+            <td><code>((sql: string) =&gt; Promise&lt;DbAdminSqlQueryResult&gt;) | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -924,7 +997,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabaseoperationaccesstoken" data-search="SupabaseOperationAccessToken  type src/types.ts ">
     <h4>SupabaseOperationAccessToken</h4>
     
-    <p class="muted">type • <code>src/types.ts:142:1</code></p>
+    <p class="muted">type • <code>src/types.ts:161:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -951,7 +1024,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabaseoperationaccesstokeninput" data-search="SupabaseOperationAccessTokenInput  type src/types.ts Per-call input: the trusted host&#39;s authorization request and explicit decision.&#10;&#10;The resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into&#10;the token, so an id that is only unique within one tenant is not sufficient.">
     <h4>SupabaseOperationAccessTokenInput</h4>
     
-    <p class="muted">type • <code>src/types.ts:136:1</code></p>
+    <p class="muted">type • <code>src/types.ts:155:1</code></p>
     <p>Per-call input: the trusted host&#39;s authorization request and explicit decision.
 
 The resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into
@@ -981,7 +1054,7 @@ the token, so an id that is only unique within one tenant is not sufficient.</p>
   </article><article class="item" id="symbol-supabaseoperationaccesstokenissuer" data-search="SupabaseOperationAccessTokenIssuer  unknown src/types.ts ">
     <h4>SupabaseOperationAccessTokenIssuer</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:148:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:167:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -991,7 +1064,7 @@ the token, so an id that is only unique within one tenant is not sufficient.</p>
   </article><article class="item" id="symbol-supabaseoperationaccesstokenissueroptions" data-search="SupabaseOperationAccessTokenIssuerOptions  type src/types.ts Composition-time options for the operation access token issuer.&#10;&#10;`enforcementRole` names the dedicated least-privilege database role that the provider policy&#10;grants to operation-scoped credentials. `signer` is the host-owned signer. Neither can be chosen&#10;per call. SupabaseOperationTokenSigner">
     <h4>SupabaseOperationAccessTokenIssuerOptions</h4>
     
-    <p class="muted">type • <code>src/types.ts:123:1</code></p>
+    <p class="muted">type • <code>src/types.ts:142:1</code></p>
     <p>Composition-time options for the operation access token issuer.
 
 `enforcementRole` names the dedicated least-privilege database role that the provider policy
@@ -1034,7 +1107,7 @@ per call.</p>
   </article><article class="item" id="symbol-supabaseoperationtokenclaims" data-search="SupabaseOperationTokenClaims  type src/types.ts Claims the issuer asks a host-owned signer to sign for one allowed operation.&#10;&#10;`role` is the dedicated technical enforcement role configured at composition time. It is a&#10;database identity for PostgREST role switching, not an application or business role. The&#10;`ankh_authz` claim carries the exact authorized action and resource.">
     <h4>SupabaseOperationTokenClaims</h4>
     
-    <p class="muted">type • <code>src/types.ts:91:1</code></p>
+    <p class="muted">type • <code>src/types.ts:110:1</code></p>
     <p>Claims the issuer asks a host-owned signer to sign for one allowed operation.
 
 `role` is the dedicated technical enforcement role configured at composition time. It is a
@@ -1089,7 +1162,7 @@ database identity for PostgREST role switching, not an application or business r
   </article><article class="item" id="symbol-supabaseoperationtokensigner" data-search="SupabaseOperationTokenSigner  unknown src/types.ts Host-owned signer that turns issuer-built claims into a compact signed JWT.&#10;&#10;The signer lives at the trusted credential-issuance boundary and holds the signing authority,&#10;for example a Supabase signing key or a KMS-backed asymmetric key. It receives only the claims&#10;built by the issuer and must sign them unchanged; the issuer rejects a token whose payload&#10;differs from the requested claims.">
     <h4>SupabaseOperationTokenSigner</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:112:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:131:1</code></p>
     <p>Host-owned signer that turns issuer-built claims into a compact signed JWT.
 
 The signer lives at the trusted credential-issuance boundary and holds the signing authority,
@@ -1214,8 +1287,13 @@ differs from the requested claims.</p>
   module_src_adapter_ts --&gt; module_src_validation_ts
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_admin_ts
+  module_src_admin_ts --&gt; module_src_collection_provisioning_ts
   module_src_admin_ts --&gt; module_src_types_ts
   module_src_admin_ts --&gt; module_src_validation_ts
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
+  package__ankhorage_db_supabase -.-&gt; module_src_collection_provisioning_ts
+  module_src_collection_provisioning_ts --&gt; module_src_types_ts
+  module_src_collection_provisioning_ts --&gt; module_src_validation_ts
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_errors_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1250,8 +1328,13 @@ differs from the requested claims.</p>
   module_src_adapter_ts --&gt; module_src_validation_ts
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_admin_ts
+  module_src_admin_ts --&gt; module_src_collection_provisioning_ts
   module_src_admin_ts --&gt; module_src_types_ts
   module_src_admin_ts --&gt; module_src_validation_ts
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
+  package__ankhorage_db_supabase -.-&gt; module_src_collection_provisioning_ts
+  module_src_collection_provisioning_ts --&gt; module_src_types_ts
+  module_src_collection_provisioning_ts --&gt; module_src_validation_ts
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_errors_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1275,6 +1358,7 @@ differs from the requested claims.</p>
   module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_query_ts[&quot;src/query.ts&quot;]
@@ -1288,8 +1372,11 @@ differs from the requested claims.</p>
   module_src_adapter_ts --&gt; module_src_realtime_ts
   module_src_adapter_ts --&gt; module_src_types_ts
   module_src_adapter_ts --&gt; module_src_validation_ts
+  module_src_admin_ts --&gt; module_src_collection_provisioning_ts
   module_src_admin_ts --&gt; module_src_types_ts
   module_src_admin_ts --&gt; module_src_validation_ts
+  module_src_collection_provisioning_ts --&gt; module_src_types_ts
+  module_src_collection_provisioning_ts --&gt; module_src_validation_ts
   module_src_query_ts --&gt; module_src_validation_ts
   module_src_realtime_ts --&gt; module_src_types_ts
   module_src_realtime_ts --&gt; module_src_validation_ts
@@ -1300,6 +1387,7 @@ differs from the requested claims.</p>
   module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_query_ts[&quot;src/query.ts&quot;]
@@ -1313,8 +1401,11 @@ differs from the requested claims.</p>
   module_src_adapter_ts --&gt; module_src_realtime_ts
   module_src_adapter_ts --&gt; module_src_types_ts
   module_src_adapter_ts --&gt; module_src_validation_ts
+  module_src_admin_ts --&gt; module_src_collection_provisioning_ts
   module_src_admin_ts --&gt; module_src_types_ts
   module_src_admin_ts --&gt; module_src_validation_ts
+  module_src_collection_provisioning_ts --&gt; module_src_types_ts
+  module_src_collection_provisioning_ts --&gt; module_src_validation_ts
   module_src_query_ts --&gt; module_src_validation_ts
   module_src_realtime_ts --&gt; module_src_types_ts
   module_src_realtime_ts --&gt; module_src_validation_ts
@@ -1327,6 +1418,7 @@ differs from the requested claims.</p>
   module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_query_ts[&quot;src/query.ts&quot;]
@@ -1356,6 +1448,8 @@ differs from the requested claims.</p>
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbAdminResult
   export_DbAdminSqlExecutionResult[&quot;DbAdminSqlExecutionResult&quot;]
   module_src_types_ts --&gt; export_DbAdminSqlExecutionResult
+  export_DbAdminSqlQueryResult[&quot;DbAdminSqlQueryResult&quot;]
+  module_src_types_ts --&gt; export_DbAdminSqlQueryResult
   export_DbChangeEvent[&quot;DbChangeEvent&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeEvent
   export_DbChangeEvent -.-&gt; export_DbChangeKind
@@ -1363,9 +1457,13 @@ differs from the requested claims.</p>
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeKind
   export_DbChangeListener[&quot;DbChangeListener&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeListener
+  export_DbCollectionConflict[&quot;DbCollectionConflict&quot;]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionConflict
   export_DbCollectionDefinition[&quot;DbCollectionDefinition&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionDefinition
   export_DbCollectionDefinition -.-&gt; export_DbFieldDefinition
+  export_DbCollectionProvisioning[&quot;DbCollectionProvisioning&quot;]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionProvisioning
   export_DbCollectionReference[&quot;DbCollectionReference&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionReference
   export_DbCollectionSubscriptionInput[&quot;DbCollectionSubscriptionInput&quot;]
@@ -1399,6 +1497,7 @@ differs from the requested claims.</p>
   export_SupabaseDbAdminAdapterOptions[&quot;SupabaseDbAdminAdapterOptions&quot;]
   module_src_types_ts --&gt; export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlExecutionResult
+  export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlQueryResult
   export_SupabaseOperationAccessToken[&quot;SupabaseOperationAccessToken&quot;]
   module_src_types_ts --&gt; export_SupabaseOperationAccessToken
   export_SupabaseOperationAccessTokenInput[&quot;SupabaseOperationAccessTokenInput&quot;]
@@ -1423,6 +1522,7 @@ differs from the requested claims.</p>
   module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
+  module_src_collection_provisioning_ts[&quot;src/collection-provisioning.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_query_ts[&quot;src/query.ts&quot;]
@@ -1452,6 +1552,8 @@ differs from the requested claims.</p>
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbAdminResult
   export_DbAdminSqlExecutionResult[&quot;DbAdminSqlExecutionResult&quot;]
   module_src_types_ts --&gt; export_DbAdminSqlExecutionResult
+  export_DbAdminSqlQueryResult[&quot;DbAdminSqlQueryResult&quot;]
+  module_src_types_ts --&gt; export_DbAdminSqlQueryResult
   export_DbChangeEvent[&quot;DbChangeEvent&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeEvent
   export_DbChangeEvent -.-&gt; export_DbChangeKind
@@ -1459,9 +1561,13 @@ differs from the requested claims.</p>
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeKind
   export_DbChangeListener[&quot;DbChangeListener&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbChangeListener
+  export_DbCollectionConflict[&quot;DbCollectionConflict&quot;]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionConflict
   export_DbCollectionDefinition[&quot;DbCollectionDefinition&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionDefinition
   export_DbCollectionDefinition -.-&gt; export_DbFieldDefinition
+  export_DbCollectionProvisioning[&quot;DbCollectionProvisioning&quot;]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionProvisioning
   export_DbCollectionReference[&quot;DbCollectionReference&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbCollectionReference
   export_DbCollectionSubscriptionInput[&quot;DbCollectionSubscriptionInput&quot;]
@@ -1495,6 +1601,7 @@ differs from the requested claims.</p>
   export_SupabaseDbAdminAdapterOptions[&quot;SupabaseDbAdminAdapterOptions&quot;]
   module_src_types_ts --&gt; export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlExecutionResult
+  export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlQueryResult
   export_SupabaseOperationAccessToken[&quot;SupabaseOperationAccessToken&quot;]
   module_src_types_ts --&gt; export_SupabaseOperationAccessToken
   export_SupabaseOperationAccessTokenInput[&quot;SupabaseOperationAccessTokenInput&quot;]
@@ -1813,9 +1920,9 @@ capability-based: pass `realtime: true` together with a `realtimeClient` to expo
   </section><section id="view-src-admin-ts" class="view" data-view="src/admin.ts" hidden>
     <section class="panel">
       <h2>src/admin.ts</h2>
-      <article class="item" data-search="createSupabaseDbAdminAdapter src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which&#10;reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the&#10;failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does&#10;not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted&#10;server-side composition only.">
+      <article class="item" data-search="createSupabaseDbAdminAdapter src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports&#10;the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed&#10;result reports `execution_not_configured` or `missing_service_role_key`.&#10;&#10;When the host also supplies a read-only `querySql` function that returns catalog rows as a&#10;`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified&#10;`provisioning` status: `created` after the new collection was re-read and matches, `compatible`&#10;for an existing collection that satisfies the definition, `incompatible` with its conflicts when&#10;it does not, and `failed` for any other problem, including a rejected host callback. Without&#10;`querySql` the statement is executed unverified and the result carries no `provisioning`.&#10;Existing collections are never altered or dropped. The adapter does not provision projects,&#10;credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.">
     <h3>createSupabaseDbAdminAdapter</h3>
-    <p class="muted"><code>src/admin.ts:38:1</code></p>
+    <p class="muted"><code>src/admin.ts:47:1</code></p>
     <p>Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
 collection administration.
 
@@ -1826,43 +1933,148 @@ invalid input returns a failed `DbAdminResult` instead of SQL.
 
 By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
 result carries the statement for the schema owner to review and apply. Direct execution is
-explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
-reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
-failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
-not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
-server-side composition only.</p>
+explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports
+the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed
+result reports `execution_not_configured` or `missing_service_role_key`.
+
+When the host also supplies a read-only `querySql` function that returns catalog rows as a
+`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified
+`provisioning` status: `created` after the new collection was re-read and matches, `compatible`
+for an existing collection that satisfies the definition, `incompatible` with its conflicts when
+it does not, and `failed` for any other problem, including a rejected host callback. Without
+`querySql` the statement is executed unverified and the result carries no `provisioning`.
+Existing collections are never altered or dropped. The adapter does not provision projects,
+credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.</p>
 </article><article class="item" data-search="normalizeAdminConfig src/admin.ts ">
     <h3>normalizeAdminConfig</h3>
-    <p class="muted"><code>src/admin.ts:79:1</code></p>
+    <p class="muted"><code>src/admin.ts:88:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="generateCreateCollectionSql src/admin.ts ">
     <h3>generateCreateCollectionSql</h3>
-    <p class="muted"><code>src/admin.ts:97:1</code></p>
+    <p class="muted"><code>src/admin.ts:107:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="generateDeleteCollectionSql src/admin.ts ">
     <h3>generateDeleteCollectionSql</h3>
-    <p class="muted"><code>src/admin.ts:125:1</code></p>
+    <p class="muted"><code>src/admin.ts:135:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="provisionWithConfig src/admin.ts Verifies and provisions a collection once the host callbacks and credential are present.&#10;&#10;Without a `querySql` introspection callback the statement is executed unverified and the result&#10;carries no `provisioning` status.">
+    <h3>provisionWithConfig</h3>
+    <p class="muted"><code>src/admin.ts:159:1</code></p>
+    <p>Verifies and provisions a collection once the host callbacks and credential are present.
+
+Without a `querySql` introspection callback the statement is executed unverified and the result
+carries no `provisioning` status.</p>
+</article><article class="item" data-search="executeUnverified src/admin.ts Executes generated SQL without verification, mapping a rejected host callback to a failure.">
+    <h3>executeUnverified</h3>
+    <p class="muted"><code>src/admin.ts:193:1</code></p>
+    <p>Executes generated SQL without verification, mapping a rejected host callback to a failure.</p>
 </article><article class="item" data-search="executeSql src/admin.ts ">
     <h3>executeSql</h3>
-    <p class="muted"><code>src/admin.ts:143:1</code></p>
+    <p class="muted"><code>src/admin.ts:206:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="formatField src/admin.ts ">
     <h3>formatField</h3>
-    <p class="muted"><code>src/admin.ts:174:1</code></p>
+    <p class="muted"><code>src/admin.ts:237:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mapFieldType src/admin.ts ">
     <h3>mapFieldType</h3>
-    <p class="muted"><code>src/admin.ts:184:1</code></p>
+    <p class="muted"><code>src/admin.ts:248:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="formatDefaultValue src/admin.ts ">
     <h3>formatDefaultValue</h3>
-    <p class="muted"><code>src/admin.ts:201:1</code></p>
+    <p class="muted"><code>src/admin.ts:265:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createAdminError src/admin.ts ">
     <h3>createAdminError</h3>
-    <p class="muted"><code>src/admin.ts:217:1</code></p>
+    <p class="muted"><code>src/admin.ts:281:1</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-collection-provisioning-ts" class="view" data-view="src/collection-provisioning.ts" hidden>
+    <section class="panel">
+      <h2>src/collection-provisioning.ts</h2>
+      <article class="item" data-search="provisionCollection src/collection-provisioning.ts Provisions a collection against the live database and reports a verified outcome.&#10;&#10;The existing schema is introspected first. A missing collection is created with the generated SQL&#10;and introspected again before `created` is reported; an existing collection is compared with the&#10;definition and left untouched, yielding `compatible` or `incompatible`. Every other problem,&#10;including failed introspection or a collection that cannot be verified after creation, yields&#10;`failed`. The generated SQL is never destructive.">
+    <h3>provisionCollection</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:53:1</code></p>
+    <p>Provisions a collection against the live database and reports a verified outcome.
+
+The existing schema is introspected first. A missing collection is created with the generated SQL
+and introspected again before `created` is reported; an existing collection is compared with the
+definition and left untouched, yielding `compatible` or `incompatible`. Every other problem,
+including failed introspection or a collection that cannot be verified after creation, yields
+`failed`. The generated SQL is never destructive.</p>
+</article><article class="item" data-search="classifyExisting src/collection-provisioning.ts Classifies an existing collection as compatible or incompatible without changing it.">
+    <h3>classifyExisting</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:98:1</code></p>
+    <p>Classifies an existing collection as compatible or incompatible without changing it.</p>
+</article><article class="item" data-search="failed src/collection-provisioning.ts Builds the failed result that carries the verified `failed` provisioning status.">
+    <h3>failed</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:122:1</code></p>
+    <p>Builds the failed result that carries the verified `failed` provisioning status.</p>
+</article><article class="item" data-search="runExecution src/collection-provisioning.ts Runs the host execution callback, mapping a rejection to a failed outcome.">
+    <h3>runExecution</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:129:1</code></p>
+    <p>Runs the host execution callback, mapping a rejection to a failed outcome.</p>
+</article><article class="item" data-search="runQuery src/collection-provisioning.ts Runs the host query callback, mapping a rejection to a failed outcome.">
+    <h3>runQuery</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:143:1</code></p>
+    <p>Runs the host query callback, mapping a rejection to a failed outcome.</p>
+</article><article class="item" data-search="introspect src/collection-provisioning.ts Reads the live columns of a collection through the host query callback.">
+    <h3>introspect</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:161:1</code></p>
+    <p>Reads the live columns of a collection through the host query callback.</p>
+</article><article class="item" data-search="buildIntrospectionSql src/collection-provisioning.ts Builds the read-only catalog query for one collection from validated identifiers.">
+    <h3>buildIntrospectionSql</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:190:1</code></p>
+    <p>Builds the read-only catalog query for one collection from validated identifiers.</p>
+</article><article class="item" data-search="indexed src/collection-provisioning.ts ">
+    <h3>indexed</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:194:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="unquote src/collection-provisioning.ts Removes the surrounding double quotes from an already validated quoted identifier.">
+    <h3>unquote</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:216:1</code></p>
+    <p>Removes the surrounding double quotes from an already validated quoted identifier.</p>
+</article><article class="item" data-search="quoteLiteral src/collection-provisioning.ts Quotes a string as a SQL literal.">
+    <h3>quoteLiteral</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:223:1</code></p>
+    <p>Quotes a string as a SQL literal.</p>
+</article><article class="item" data-search="parseColumn src/collection-provisioning.ts Parses one introspection row, or returns `undefined` for an unexpected row shape.">
+    <h3>parseColumn</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:230:1</code></p>
+    <p>Parses one introspection row, or returns `undefined` for an unexpected row shape.</p>
+</article><article class="item" data-search="findConflicts src/collection-provisioning.ts Lists every reason the live columns cannot satisfy the definition.">
+    <h3>findConflicts</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:257:1</code></p>
+    <p>Lists every reason the live columns cannot satisfy the definition.</p>
+</article><article class="item" data-search="implicitPrimaryKeyConflict src/collection-provisioning.ts Checks the generated uuid primary key column of a definition without a declared key field.">
+    <h3>implicitPrimaryKeyConflict</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:277:1</code></p>
+    <p>Checks the generated uuid primary key column of a definition without a declared key field.</p>
+</article><article class="item" data-search="declaredPrimaryKeyConflict src/collection-provisioning.ts Checks that the declared primary key field is the live primary key column.">
+    <h3>declaredPrimaryKeyConflict</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:300:1</code></p>
+    <p>Checks that the declared primary key field is the live primary key column.</p>
+</article><article class="item" data-search="fieldConflicts src/collection-provisioning.ts Compares one declared field with its live column.">
+    <h3>fieldConflicts</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:314:1</code></p>
+    <p>Compares one declared field with its live column.</p>
+</article><article class="item" data-search="defaultMatches src/collection-provisioning.ts Compares a live default expression with the declared default value.">
+    <h3>defaultMatches</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:347:1</code></p>
+    <p>Compares a live default expression with the declared default value.</p>
+</article><article class="item" data-search="normalizeDefault src/collection-provisioning.ts Normalizes a Postgres default expression: removes redundant parentheses and trailing casts, and&#10;rewrites an escape string literal (`E&#39;...&#39;`) to a plain quoted literal.">
+    <h3>normalizeDefault</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:373:1</code></p>
+    <p>Normalizes a Postgres default expression: removes redundant parentheses and trailing casts, and
+rewrites an escape string literal (`E&#39;...&#39;`) to a plain quoted literal.</p>
+</article><article class="item" data-search="unescapeBackslashes src/collection-provisioning.ts Decodes the body of an escape string literal and re-quotes it as a plain SQL literal.&#10;&#10;Handles the Postgres escapes `\b \f \n \r \t`, octal `\ooo`, `\xhh`, `\uXXXX`, `\UXXXXXXXX`,&#10;doubled quotes, and any other escaped character, which stands for itself.">
+    <h3>unescapeBackslashes</h3>
+    <p class="muted"><code>src/collection-provisioning.ts:388:1</code></p>
+    <p>Decodes the body of an escape string literal and re-quotes it as a plain SQL literal.
+
+Handles the Postgres escapes `\b \f \n \r \t`, octal `\ooo`, `\xhh`, `\uXXXX`, `\UXXXXXXXX`,
+doubled quotes, and any other escaped character, which stands for itself.</p>
 </article>
     </section>
   </section><section id="view-src-errors-ts" class="view" data-view="src/errors.ts" hidden>

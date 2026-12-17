@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/db-supabase",
-  "version": "2.2.7",
+  "version": "2.3.0",
   "description": "Supabase database adapter for Ankhorage contracts with CRUD, schema management, and optional realtime support.",
   "keywords": [
     "adapter",

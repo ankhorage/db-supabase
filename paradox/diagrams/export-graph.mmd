@@ -2,6 +2,7 @@ graph LR
   module_src_access_token_ts["src/access-token.ts"]
   module_src_adapter_ts["src/adapter.ts"]
   module_src_admin_ts["src/admin.ts"]
+  module_src_collection_provisioning_ts["src/collection-provisioning.ts"]
   module_src_errors_ts["src/errors.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_query_ts["src/query.ts"]
@@ -31,6 +32,8 @@ graph LR
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbAdminResult
   export_DbAdminSqlExecutionResult["DbAdminSqlExecutionResult"]
   module_src_types_ts --> export_DbAdminSqlExecutionResult
+  export_DbAdminSqlQueryResult["DbAdminSqlQueryResult"]
+  module_src_types_ts --> export_DbAdminSqlQueryResult
   export_DbChangeEvent["DbChangeEvent"]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbChangeEvent
   export_DbChangeEvent -.-> export_DbChangeKind
@@ -38,9 +41,13 @@ graph LR
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbChangeKind
   export_DbChangeListener["DbChangeListener"]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbChangeListener
+  export_DbCollectionConflict["DbCollectionConflict"]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbCollectionConflict
   export_DbCollectionDefinition["DbCollectionDefinition"]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbCollectionDefinition
   export_DbCollectionDefinition -.-> export_DbFieldDefinition
+  export_DbCollectionProvisioning["DbCollectionProvisioning"]
+  module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbCollectionProvisioning
   export_DbCollectionReference["DbCollectionReference"]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbCollectionReference
   export_DbCollectionSubscriptionInput["DbCollectionSubscriptionInput"]
@@ -74,6 +81,7 @@ graph LR
   export_SupabaseDbAdminAdapterOptions["SupabaseDbAdminAdapterOptions"]
   module_src_types_ts --> export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-> export_DbAdminSqlExecutionResult
+  export_SupabaseDbAdminAdapterOptions -.-> export_DbAdminSqlQueryResult
   export_SupabaseOperationAccessToken["SupabaseOperationAccessToken"]
   module_src_types_ts --> export_SupabaseOperationAccessToken
   export_SupabaseOperationAccessTokenInput["SupabaseOperationAccessTokenInput"]

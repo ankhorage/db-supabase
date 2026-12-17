@@ -3,7 +3,7 @@
 
 # @ankhorage/db-supabase
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v2.2.7](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: canonical](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v2.3.0](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: canonical](././paradox/badges/docs.svg)
 
 Adapts Supabase Postgres to portable Ankhorage database contracts with CRUD, administration, query, and optional realtime behavior.
 
@@ -66,14 +66,21 @@ invalid input returns a failed `DbAdminResult` instead of SQL.
 
 By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
 result carries the statement for the schema owner to review and apply. Direct execution is
-explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
-reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
-failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
-not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
-server-side composition only.
+explicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports
+the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed
+result reports `execution_not_configured` or `missing_service_role_key`.
+
+When the host also supplies a read-only `querySql` function that returns catalog rows as a
+`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified
+`provisioning` status: `created` after the new collection was re-read and matches, `compatible`
+for an existing collection that satisfies the definition, `incompatible` with its conflicts when
+it does not, and `failed` for any other problem, including a rejected host callback. Without
+`querySql` the statement is executed unverified and the result carries no `provisioning`.
+Existing collections are never altered or dropped. The adapter does not provision projects,
+credentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.
 
 Module: `src/admin.ts`
-Source: `src/admin.ts:38:1`
+Source: `src/admin.ts:47:1`
 Related symbols: `DbAdminAdapter`, `SupabaseDbAdminAdapterOptions`
 
 </details>

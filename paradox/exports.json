@@ -63,7 +63,7 @@
   {
     "name": "createSupabaseDbAdminAdapter",
     "title": null,
-    "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply both an `executeSql` function owned by the host, which\nreports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the\nfailed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does\nnot provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted\nserver-side composition only.",
+    "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports\nthe outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed\nresult reports `execution_not_configured` or `missing_service_role_key`.\n\nWhen the host also supplies a read-only `querySql` function that returns catalog rows as a\n`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified\n`provisioning` status: `created` after the new collection was re-read and matches, `compatible`\nfor an existing collection that satisfies the definition, `incompatible` with its conflicts when\nit does not, and `failed` for any other problem, including a rejected host callback. Without\n`querySql` the statement is executed unverified and the result carries no `provisioning`.\nExisting collections are never altered or dropped. The adapter does not provision projects,\ncredentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.",
     "isReadme": true,
     "see": [],
     "security": [],
@@ -71,7 +71,7 @@
     "modulePath": "src/admin.ts",
     "sourceLocation": {
       "filePath": "src/admin.ts",
-      "line": 38,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -235,7 +235,29 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 70,
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DbAdminSqlQueryResult",
+    "title": null,
+    "description": "Outcome of a read-only schema introspection query run by the host.\n\nThe host executes the statement with privileges that can read the Postgres catalogs and returns\neach row as an object keyed by column name.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types.ts",
+    "sourceLocation": {
+      "filePath": "src/types.ts",
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -358,6 +380,43 @@
     "structuredRows": []
   },
   {
+    "name": "DbCollectionConflict",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+    "sourceLocation": {
+      "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+      "line": 116,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "field",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "message",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "DbCollectionDefinition",
     "title": null,
     "description": null,
@@ -408,6 +467,28 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "DbCollectionProvisioning",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+    "sourceLocation": {
+      "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+      "line": 133,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -729,7 +810,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 81,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -825,7 +906,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 82,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [
@@ -854,7 +935,8 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "DbAdminSqlExecutionResult"
+      "DbAdminSqlExecutionResult",
+      "DbAdminSqlQueryResult"
     ],
     "signatures": [],
     "members": [
@@ -869,6 +951,13 @@
         "name": "executeSql",
         "kind": "property",
         "type": "((sql: string) => Promise<DbAdminSqlExecutionResult>) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "querySql",
+        "kind": "property",
+        "type": "((sql: string) => Promise<DbAdminSqlQueryResult>) | undefined",
         "required": false,
         "description": null
       },
@@ -907,7 +996,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 142,
+      "line": 161,
       "column": 1
     },
     "exportPaths": [
@@ -944,7 +1033,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 136,
+      "line": 155,
       "column": 1
     },
     "exportPaths": [
@@ -981,7 +1070,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 148,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [
@@ -1003,7 +1092,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 123,
+      "line": 142,
       "column": 1
     },
     "exportPaths": [
@@ -1056,7 +1145,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 91,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -1121,7 +1210,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 112,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [

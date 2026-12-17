@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.2.7",
+      "value": "v2.3.0",
       "color": "cb3837"
     },
     {
@@ -106,11 +106,23 @@
       "path": "src/admin.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/collection-provisioning.ts",
         "src/types.ts",
         "src/validation.ts"
       ],
       "exports": [
         "createSupabaseDbAdminAdapter"
+      ]
+    },
+    {
+      "path": "src/collection-provisioning.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types.ts",
+        "src/validation.ts"
+      ],
+      "exports": [
+        "provisionCollection"
       ]
     },
     {
@@ -135,10 +147,13 @@
         "DbAdminAdapter",
         "DbAdminResult",
         "DbAdminSqlExecutionResult",
+        "DbAdminSqlQueryResult",
         "DbChangeEvent",
         "DbChangeKind",
         "DbChangeListener",
+        "DbCollectionConflict",
         "DbCollectionDefinition",
+        "DbCollectionProvisioning",
         "DbCollectionReference",
         "DbCollectionSubscriptionInput",
         "DbFieldDefinition",
@@ -190,6 +205,7 @@
       "dependencies": [],
       "exports": [
         "DbAdminSqlExecutionResult",
+        "DbAdminSqlQueryResult",
         "SupabaseDbAdapter",
         "SupabaseDbAdapterOptions",
         "SupabaseDbAdminAdapter",
@@ -283,7 +299,7 @@
     {
       "name": "createSupabaseDbAdminAdapter",
       "title": null,
-      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply both an `executeSql` function owned by the host, which\nreports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the\nfailed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does\nnot provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted\nserver-side composition only.",
+      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports\nthe outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed\nresult reports `execution_not_configured` or `missing_service_role_key`.\n\nWhen the host also supplies a read-only `querySql` function that returns catalog rows as a\n`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified\n`provisioning` status: `created` after the new collection was re-read and matches, `compatible`\nfor an existing collection that satisfies the definition, `incompatible` with its conflicts when\nit does not, and `failed` for any other problem, including a rejected host callback. Without\n`querySql` the statement is executed unverified and the result carries no `provisioning`.\nExisting collections are never altered or dropped. The adapter does not provision projects,\ncredentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.",
       "isReadme": true,
       "see": [],
       "security": [],
@@ -291,7 +307,7 @@
       "modulePath": "src/admin.ts",
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 38,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -455,7 +471,29 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 70,
+        "line": 71,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DbAdminSqlQueryResult",
+      "title": null,
+      "description": "Outcome of a read-only schema introspection query run by the host.\n\nThe host executes the statement with privileges that can read the Postgres catalogs and returns\neach row as an object keyed by column name.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -578,6 +616,43 @@
       "structuredRows": []
     },
     {
+      "name": "DbCollectionConflict",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+      "sourceLocation": {
+        "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+        "line": 116,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "field",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "DbCollectionDefinition",
       "title": null,
       "description": null,
@@ -628,6 +703,28 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "DbCollectionProvisioning",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+      "sourceLocation": {
+        "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
+        "line": 133,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -949,7 +1046,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 81,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -1045,7 +1142,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 82,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -1074,7 +1171,8 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "DbAdminSqlExecutionResult"
+        "DbAdminSqlExecutionResult",
+        "DbAdminSqlQueryResult"
       ],
       "signatures": [],
       "members": [
@@ -1089,6 +1187,13 @@
           "name": "executeSql",
           "kind": "property",
           "type": "((sql: string) => Promise<DbAdminSqlExecutionResult>) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "querySql",
+          "kind": "property",
+          "type": "((sql: string) => Promise<DbAdminSqlQueryResult>) | undefined",
           "required": false,
           "description": null
         },
@@ -1127,7 +1232,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 142,
+        "line": 161,
         "column": 1
       },
       "exportPaths": [
@@ -1164,7 +1269,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 136,
+        "line": 155,
         "column": 1
       },
       "exportPaths": [
@@ -1201,7 +1306,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 148,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -1223,7 +1328,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 123,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -1276,7 +1381,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 91,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -1341,7 +1446,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 112,
+        "line": 131,
         "column": 1
       },
       "exportPaths": [
@@ -1765,12 +1870,12 @@
     },
     {
       "name": "createSupabaseDbAdminAdapter",
-      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply both an `executeSql` function owned by the host, which\nreports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the\nfailed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does\nnot provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted\nserver-side composition only.",
+      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports\nthe outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed\nresult reports `execution_not_configured` or `missing_service_role_key`.\n\nWhen the host also supplies a read-only `querySql` function that returns catalog rows as a\n`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified\n`provisioning` status: `created` after the new collection was re-read and matches, `compatible`\nfor an existing collection that satisfies the definition, `incompatible` with its conflicts when\nit does not, and `failed` for any other problem, including a rejected host callback. Without\n`querySql` the statement is executed unverified and the result carries no `provisioning`.\nExisting collections are never altered or dropped. The adapter does not provision projects,\ncredentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 38,
+        "line": 47,
         "column": 1
       }
     },
@@ -1781,7 +1886,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 79,
+        "line": 88,
         "column": 1
       }
     },
@@ -1792,7 +1897,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 97,
+        "line": 107,
         "column": 1
       }
     },
@@ -1803,7 +1908,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 125,
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "provisionWithConfig",
+      "description": "Verifies and provisions a collection once the host callbacks and credential are present.\n\nWithout a `querySql` introspection callback the statement is executed unverified and the result\ncarries no `provisioning` status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/admin.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeUnverified",
+      "description": "Executes generated SQL without verification, mapping a rejected host callback to a failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/admin.ts",
+        "line": 193,
         "column": 1
       }
     },
@@ -1814,7 +1941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 143,
+        "line": 206,
         "column": 1
       }
     },
@@ -1825,7 +1952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 174,
+        "line": 237,
         "column": 1
       }
     },
@@ -1836,7 +1963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 184,
+        "line": 248,
         "column": 1
       }
     },
@@ -1847,7 +1974,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 201,
+        "line": 265,
         "column": 1
       }
     },
@@ -1858,7 +1985,205 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/admin.ts",
-        "line": 217,
+        "line": 281,
+        "column": 1
+      }
+    },
+    {
+      "name": "provisionCollection",
+      "description": "Provisions a collection against the live database and reports a verified outcome.\n\nThe existing schema is introspected first. A missing collection is created with the generated SQL\nand introspected again before `created` is reported; an existing collection is compared with the\ndefinition and left untouched, yielding `compatible` or `incompatible`. Every other problem,\nincluding failed introspection or a collection that cannot be verified after creation, yields\n`failed`. The generated SQL is never destructive.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "classifyExisting",
+      "description": "Classifies an existing collection as compatible or incompatible without changing it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "failed",
+      "description": "Builds the failed result that carries the verified `failed` provisioning status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "runExecution",
+      "description": "Runs the host execution callback, mapping a rejection to a failed outcome.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "runQuery",
+      "description": "Runs the host query callback, mapping a rejection to a failed outcome.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 143,
+        "column": 1
+      }
+    },
+    {
+      "name": "introspect",
+      "description": "Reads the live columns of a collection through the host query callback.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "buildIntrospectionSql",
+      "description": "Builds the read-only catalog query for one collection from validated identifiers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "indexed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 194,
+        "column": 9
+      }
+    },
+    {
+      "name": "unquote",
+      "description": "Removes the surrounding double quotes from an already validated quoted identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 216,
+        "column": 1
+      }
+    },
+    {
+      "name": "quoteLiteral",
+      "description": "Quotes a string as a SQL literal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 223,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseColumn",
+      "description": "Parses one introspection row, or returns `undefined` for an unexpected row shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 230,
+        "column": 1
+      }
+    },
+    {
+      "name": "findConflicts",
+      "description": "Lists every reason the live columns cannot satisfy the definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 257,
+        "column": 1
+      }
+    },
+    {
+      "name": "implicitPrimaryKeyConflict",
+      "description": "Checks the generated uuid primary key column of a definition without a declared key field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 277,
+        "column": 1
+      }
+    },
+    {
+      "name": "declaredPrimaryKeyConflict",
+      "description": "Checks that the declared primary key field is the live primary key column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 300,
+        "column": 1
+      }
+    },
+    {
+      "name": "fieldConflicts",
+      "description": "Compares one declared field with its live column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 314,
+        "column": 1
+      }
+    },
+    {
+      "name": "defaultMatches",
+      "description": "Compares a live default expression with the declared default value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 347,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeDefault",
+      "description": "Normalizes a Postgres default expression: removes redundant parentheses and trailing casts, and\nrewrites an escape string literal (`E'...'`) to a plain quoted literal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 373,
+        "column": 1
+      }
+    },
+    {
+      "name": "unescapeBackslashes",
+      "description": "Decodes the body of an escape string literal and re-quotes it as a plain SQL literal.\n\nHandles the Postgres escapes `\\b \\f \\n \\r \\t`, octal `\\ooo`, `\\xhh`, `\\uXXXX`, `\\UXXXXXXXX`,\ndoubled quotes, and any other escaped character, which stands for itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/collection-provisioning.ts",
+        "line": 388,
         "column": 1
       }
     },
@@ -2196,7 +2521,7 @@
       "name": "createSupabaseDbAdminAdapter",
       "sourcePath": "src/admin.ts",
       "symbolName": "createSupabaseDbAdminAdapter",
-      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply both an `executeSql` function owned by the host, which\nreports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the\nfailed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does\nnot provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted\nserver-side composition only.",
+      "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply an `executeSql` function owned by the host, which reports\nthe outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the failed\nresult reports `execution_not_configured` or `missing_service_role_key`.\n\nWhen the host also supplies a read-only `querySql` function that returns catalog rows as a\n`DbAdminSqlQueryResult`, `createCollection` introspects the live schema and reports a verified\n`provisioning` status: `created` after the new collection was re-read and matches, `compatible`\nfor an existing collection that satisfies the definition, `incompatible` with its conflicts when\nit does not, and `failed` for any other problem, including a rejected host callback. Without\n`querySql` the statement is executed unverified and the result carries no `provisioning`.\nExisting collections are never altered or dropped. The adapter does not provision projects,\ncredentials or migrations. Keep the `serviceRoleKey` on trusted server-side composition only.",
       "isReadme": true
     },
     {
@@ -2255,6 +2580,11 @@
       },
       {
         "fromPath": "src/admin.ts",
+        "toPath": "src/collection-provisioning.ts",
+        "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromPath": "src/admin.ts",
         "toPath": "src/types.ts",
         "sourcePath": "src/admin.ts"
       },
@@ -2262,6 +2592,16 @@
         "fromPath": "src/admin.ts",
         "toPath": "src/validation.ts",
         "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromPath": "src/collection-provisioning.ts",
+        "toPath": "src/types.ts",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromPath": "src/collection-provisioning.ts",
+        "toPath": "src/validation.ts",
+        "sourcePath": "src/collection-provisioning.ts"
       },
       {
         "fromPath": "src/index.ts",
@@ -2619,8 +2959,8 @@
       },
       {
         "fromSymbol": "createCollection",
-        "toSymbol": "executeSql",
-        "callExpression": "executeSql",
+        "toSymbol": "provisionWithConfig",
+        "callExpression": "provisionWithConfig",
         "sourcePath": "src/admin.ts"
       },
       {
@@ -2690,6 +3030,36 @@
         "sourcePath": "src/admin.ts"
       },
       {
+        "fromSymbol": "provisionWithConfig",
+        "toSymbol": "createAdminError",
+        "callExpression": "createAdminError",
+        "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromSymbol": "provisionWithConfig",
+        "toSymbol": "executeUnverified",
+        "callExpression": "executeUnverified",
+        "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromSymbol": "provisionWithConfig",
+        "toSymbol": "provisionCollection",
+        "callExpression": "provisionCollection",
+        "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromSymbol": "executeUnverified",
+        "toSymbol": "execute",
+        "callExpression": "execute",
+        "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromSymbol": "executeUnverified",
+        "toSymbol": "createAdminError",
+        "callExpression": "createAdminError",
+        "sourcePath": "src/admin.ts"
+      },
+      {
         "fromSymbol": "executeSql",
         "toSymbol": "createAdminError",
         "callExpression": "createAdminError",
@@ -2718,6 +3088,138 @@
         "toSymbol": "formatDefaultValue",
         "callExpression": "formatDefaultValue",
         "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromSymbol": "provisionCollection",
+        "toSymbol": "introspect",
+        "callExpression": "introspect",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "provisionCollection",
+        "toSymbol": "failed",
+        "callExpression": "failed",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "provisionCollection",
+        "toSymbol": "classifyExisting",
+        "callExpression": "classifyExisting",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "provisionCollection",
+        "toSymbol": "runExecution",
+        "callExpression": "runExecution",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "provisionCollection",
+        "toSymbol": "findConflicts",
+        "callExpression": "findConflicts",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "classifyExisting",
+        "toSymbol": "findConflicts",
+        "callExpression": "findConflicts",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "runExecution",
+        "toSymbol": "executeSql",
+        "callExpression": "host.executeSql",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "runQuery",
+        "toSymbol": "querySql",
+        "callExpression": "host.querySql",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "introspect",
+        "toSymbol": "runQuery",
+        "callExpression": "runQuery",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "introspect",
+        "toSymbol": "buildIntrospectionSql",
+        "callExpression": "buildIntrospectionSql",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "buildIntrospectionSql",
+        "toSymbol": "quoteLiteral",
+        "callExpression": "quoteLiteral",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "buildIntrospectionSql",
+        "toSymbol": "unquote",
+        "callExpression": "unquote",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "buildIntrospectionSql",
+        "toSymbol": "quoteIdentifier",
+        "callExpression": "quoteIdentifier",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "buildIntrospectionSql",
+        "toSymbol": "indexed",
+        "callExpression": "indexed",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "findConflicts",
+        "toSymbol": "implicitPrimaryKeyConflict",
+        "callExpression": "implicitPrimaryKeyConflict",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "findConflicts",
+        "toSymbol": "declaredPrimaryKeyConflict",
+        "callExpression": "declaredPrimaryKeyConflict",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "src/collection-provisioning.ts",
+        "toSymbol": "fieldConflicts",
+        "callExpression": "fieldConflicts",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "fieldConflicts",
+        "toSymbol": "defaultMatches",
+        "callExpression": "defaultMatches",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "defaultMatches",
+        "toSymbol": "normalizeDefault",
+        "callExpression": "normalizeDefault",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "defaultMatches",
+        "toSymbol": "quoteLiteral",
+        "callExpression": "quoteLiteral",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "normalizeDefault",
+        "toSymbol": "quoteLiteral",
+        "callExpression": "quoteLiteral",
+        "sourcePath": "src/collection-provisioning.ts"
+      },
+      {
+        "fromSymbol": "normalizeDefault",
+        "toSymbol": "unescapeBackslashes",
+        "callExpression": "unescapeBackslashes",
+        "sourcePath": "src/collection-provisioning.ts"
       },
       {
         "fromSymbol": "mapNetworkError",
@@ -3002,6 +3504,11 @@
       {
         "fromSymbol": "SupabaseDbAdminAdapterOptions",
         "toType": "DbAdminSqlExecutionResult",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseDbAdminAdapterOptions",
+        "toType": "DbAdminSqlQueryResult",
         "sourcePath": "src/types.ts"
       },
       {
