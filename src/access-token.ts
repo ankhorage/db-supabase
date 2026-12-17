@@ -5,8 +5,8 @@ import type {
 import type { DbResult } from '@ankhorage/contracts/db';
 
 import { createDbError } from './errors.js';
-import { validateKey } from './validation.js';
 import type { SupabaseOperationAccessToken, SupabaseOperationAccessTokenOptions } from './types.js';
+import { validateKey } from './validation.js';
 
 /** Name of the JWT claim that row level security policies read with `auth.jwt() -> 'ankh_authz'`. */
 export const AUTHORIZATION_CLAIM = 'ankh_authz';
@@ -83,7 +83,7 @@ function createClaims(
       [AUTHORIZATION_CLAIM]: {
         effect: decision.effect,
         action,
-        resource: { kind: resourceKind, id: resourceId },
+        resource: { id: resourceId, kind: resourceKind },
       },
     },
   };

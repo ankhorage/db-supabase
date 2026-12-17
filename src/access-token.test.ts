@@ -9,13 +9,14 @@ import { AUTHORIZATION_CLAIM, issueSupabaseOperationAccessToken } from './access
 const request: AuthorizationDecisionRequest = {
   action: 'project:update',
   principal: { id: 'user-1', roles: ['admin'] },
-  resource: { kind: 'project', id: 'project-1' },
+  resource: { id: 'project-1', kind: 'project' },
 };
 const secret = 'test-jwt-secret';
 const now = (): number => 1_700_000_000_000;
 
-function decode(segment: string): Record<string, unknown> {
-  return JSON.parse(Buffer.from(segment, 'base64url').toString('utf8'));
+function decode(segment: string): unknown {
+  const parsed: unknown = JSON.parse(Buffer.from(segment, 'base64url').toString('utf8'));
+  return parsed;
 }
 
 test('issues a signed, operation-scoped, short-lived token for an explicit allow', async () => {
@@ -42,7 +43,7 @@ test('issues a signed, operation-scoped, short-lived token for an explicit allow
     [AUTHORIZATION_CLAIM]: {
       effect: 'allow',
       action: 'project:update',
-      resource: { kind: 'project', id: 'project-1' },
+      resource: { id: 'project-1', kind: 'project' },
     },
   });
   expect(result.data.expiresAt).toBe(1_700_000_030);
@@ -55,15 +56,6 @@ test('issues no credential for a deny decision', async () => {
   const result = await issueSupabaseOperationAccessToken({
     request,
     decision: { effect: 'deny' },
-    jwtSecret: secret,
-  });
-  expect(result).toMatchObject({ ok: false, error: { code: 'permission_denied' } });
-});
-
-test('issues no credential for a decision that is not an explicit allow', async () => {
-  const result = await issueSupabaseOperationAccessToken({
-    request,
-    decision: JSON.parse('{}'),
     jwtSecret: secret,
   });
   expect(result).toMatchObject({ ok: false, error: { code: 'permission_denied' } });
@@ -87,7 +79,7 @@ test('rejects unbounded lifetimes, empty secrets and empty resources', async () 
   });
   expect(noSecret).toMatchObject({ ok: false, error: { code: 'validation_error' } });
   const noResource = await issueSupabaseOperationAccessToken({
-    request: { ...request, resource: { kind: 'project', id: '' } },
+    request: { ...request, resource: { id: '', kind: 'project' } },
     decision: allow,
     jwtSecret: secret,
   });

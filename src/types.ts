@@ -90,8 +90,8 @@ export interface SupabaseOperationAccessTokenOptions {
   readonly decision: AuthorizationDecision;
   readonly jwtSecret: string;
   readonly request: AuthorizationDecisionRequest;
-  readonly now?: () => number;
   readonly ttlSeconds?: number;
+  readonly now?: () => number;
 }
 
 /** A short-lived access token and its expiry in seconds since the Unix epoch. */
