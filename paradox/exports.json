@@ -24,15 +24,15 @@
   {
     "name": "createSupabaseDbAdapter",
     "title": null,
-    "description": null,
-    "isReadme": false,
+    "description": "Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the\nSupabase REST API.\n\nThe adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:\n`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as\n`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`\nwhose failures are mapped into the shared database error codes instead of raw provider errors.\n\nComponent events, form DTOs and Studio action mappings are not handled here. Runtime resolves\nthem into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a\nruntime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.\n\nConfigure it with the project `url` and `anonKey`. An optional `accessToken` carries the\ncaller's verified identity so row level security applies, `schema` selects a non-default\nPostgres schema, and `fetch` replaces the global implementation. Update and delete require at\nleast one valid filter and fail with a validation error otherwise. Realtime is optional and\ncapability-based: pass `realtime: true` together with a `realtimeClient` to expose the\n`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.",
+    "isReadme": true,
     "see": [],
     "security": [],
     "kind": "function",
     "modulePath": "src/adapter.ts",
     "sourceLocation": {
       "filePath": "src/adapter.ts",
-      "line": 35,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -63,15 +63,15 @@
   {
     "name": "createSupabaseDbAdminAdapter",
     "title": null,
-    "description": null,
-    "isReadme": false,
+    "description": "Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for\ncollection administration.\n\nThe admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,\n`deleteCollection` and the SQL generators `generateCreateCollectionSql` and\n`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and\ninvalid input returns a failed `DbAdminResult` instead of SQL.\n\nBy default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the\nresult carries the statement for the schema owner to review and apply. Direct execution is\nexplicit: set `execute: true` and supply both an `executeSql` function owned by the host, which\nreports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the\nfailed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does\nnot provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted\nserver-side composition only.",
+    "isReadme": true,
     "see": [],
     "security": [],
     "kind": "function",
     "modulePath": "src/admin.ts",
     "sourceLocation": {
       "filePath": "src/admin.ts",
-      "line": 20,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -102,8 +102,8 @@
   {
     "name": "createSupabaseOperationAccessTokenIssuer",
     "title": null,
-    "description": "Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token\nbound to one action and one resource.\n\nComposition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned\n`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this\npackage never holds a signing secret. The enforcement role is a database identity used by\nPostgREST role switching, not an application role. It must be provisioned by the schema owner\nwith no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.\n\nEmitting the claim does not enforce anything by itself. The provider policy must fail closed:\ngrant the enforcement role nothing except what policies allow, and have those policies require\nthe `ankh_authz` claim to match the exact action and the complete resource of the row. The\ntrusted host must supply a complete, tenant-qualified resource, or the tenant resource for list\nand create operations; an id that is unique only within one tenant is not sufficient.\n\nPrincipal, action and resource identities are bound verbatim. Values that are empty or carry\nsurrounding whitespace or control characters are rejected rather than normalized.\n\nAnything other than an explicit `allow` issues no credential. The signer is the only holder of\nsigning authority, and its output is rejected unless it signs exactly the requested claims with\na real signature algorithm.",
-    "isReadme": false,
+    "description": "Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token\nbound to one action and one resource.\n\nComposition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned\n`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this\npackage never holds a signing secret. The enforcement role is a database identity used by\nPostgREST role switching, not an application role. It must be provisioned by the schema owner\nwith no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.\n\nEmitting the claim does not enforce anything by itself. The provider policy must fail closed:\ngrant the enforcement role nothing except what policies allow, and have those policies require\nthe `ankh_authz` claim to match the exact action and the complete resource of the row. The\ntrusted host must supply a complete, tenant-qualified resource, or the tenant resource for list\nand create operations; an id that is unique only within one tenant is not sufficient.\n\nPrincipal, action and resource identities are bound verbatim. Values that are empty or carry\nsurrounding whitespace or control characters are rejected rather than normalized.\n\nAnything other than an explicit `allow` issues no credential. The signer is the only holder of\nsigning authority, and its output is rejected unless it signs exactly the requested claims with\na real signature algorithm.\n\nUse the issuer at the trusted host boundary to give one operation a short-lived credential. It\nissues a token only for an explicit `allow` authorization decision and binds the exact action and\nresource into the `ankh_authz` claim, which row level security policies must require. The\ntechnical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime\nis short by default, and this package never holds a signing secret. Pass the returned\n`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential.",
+    "isReadme": true,
     "see": [],
     "security": [
       "access-token.test.ts#issues no credential and never calls the signer for a deny decision"
@@ -112,7 +112,7 @@
     "modulePath": "src/access-token.ts",
     "sourceLocation": {
       "filePath": "src/access-token.ts",
-      "line": 67,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -670,15 +670,15 @@
   {
     "name": "normalizeRealtimeEvent",
     "title": null,
-    "description": null,
-    "isReadme": false,
+    "description": "Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.\n\nRealtime subscriptions are optional and exposed only when the adapter is created with\n`realtime: true` and a `realtimeClient`. Listeners registered through\n`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values\nproduced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`\nrecord, and `previousRecord` is present only when the provider sent the old row.\n\n`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns\n`null` for event types other than insert, update and delete, and falls back to the supplied\ntable and schema when the payload omits them.",
+    "isReadme": true,
     "see": [],
     "security": [],
     "kind": "function",
     "modulePath": "src/realtime.ts",
     "sourceLocation": {
       "filePath": "src/realtime.ts",
-      "line": 37,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [

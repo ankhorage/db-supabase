@@ -1,5 +1,11 @@
 # @ankhorage/supabase-db
 
+## 2.2.1
+
+### Patch Changes
+
+- ef1f496: Document the DbAdapter provider boundary and the public adapter APIs through Paradox `@readme` source comments.
+
 ## 2.2.0
 
 ### Minor Changes

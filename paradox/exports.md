@@ -10,7 +10,26 @@ Source: `src/access-token.ts:15:14`
 
 Kind: `function`
 Module: `src/adapter.ts`
-Source: `src/adapter.ts:35:1`
+Source: `src/adapter.ts:56:1`
+
+Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the
+Supabase REST API.
+
+The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:
+`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as
+`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`
+whose failures are mapped into the shared database error codes instead of raw provider errors.
+
+Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves
+them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a
+runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.
+
+Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the
+caller's verified identity so row level security applies, `schema` selects a non-default
+Postgres schema, and `fetch` replaces the global implementation. Update and delete require at
+least one valid filter and fail with a validation error otherwise. Realtime is optional and
+capability-based: pass `realtime: true` together with a `realtimeClient` to expose the
+`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.
 
 ### Signatures
 
@@ -22,7 +41,23 @@ Source: `src/adapter.ts:35:1`
 
 Kind: `function`
 Module: `src/admin.ts`
-Source: `src/admin.ts:20:1`
+Source: `src/admin.ts:38:1`
+
+Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
+collection administration.
+
+The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,
+`deleteCollection` and the SQL generators `generateCreateCollectionSql` and
+`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and
+invalid input returns a failed `DbAdminResult` instead of SQL.
+
+By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
+result carries the statement for the schema owner to review and apply. Direct execution is
+explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
+reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
+failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
+not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
+server-side composition only.
 
 ### Signatures
 
@@ -34,7 +69,7 @@ Source: `src/admin.ts:20:1`
 
 Kind: `function`
 Module: `src/access-token.ts`
-Source: `src/access-token.ts:67:1`
+Source: `src/access-token.ts:75:1`
 
 Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
 bound to one action and one resource.
@@ -57,6 +92,13 @@ surrounding whitespace or control characters are rejected rather than normalized
 Anything other than an explicit `allow` issues no credential. The signer is the only holder of
 signing authority, and its output is rejected unless it signs exactly the requested claims with
 a real signature algorithm.
+
+Use the issuer at the trusted host boundary to give one operation a short-lived credential. It
+issues a token only for an explicit `allow` authorization decision and binds the exact action and
+resource into the `ankh_authz` claim, which row level security policies must require. The
+technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime
+is short by default, and this package never holds a signing secret. Pass the returned
+`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential.
 
 Security tests: `access-token.test.ts#issues no credential and never calls the signer for a deny decision`
 
@@ -222,7 +264,19 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:81:1`
 
 Kind: `function`
 Module: `src/realtime.ts`
-Source: `src/realtime.ts:37:1`
+Source: `src/realtime.ts:51:1`
+
+Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.
+
+Realtime subscriptions are optional and exposed only when the adapter is created with
+`realtime: true` and a `realtimeClient`. Listeners registered through
+`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values
+produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`
+record, and `previousRecord` is present only when the provider sent the old row.
+
+`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns
+`null` for event types other than insert, update and delete, and falls back to the supplied
+table and schema when the payload omits them.
 
 ### Signatures
 

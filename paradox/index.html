@@ -184,22 +184,7 @@
     </section>
 
     
-    <section class="panel">
-    <h2>Policy findings</h2>
-    <article class="item" data-search="documentation.public-function.description warning Exported function createSupabaseDbAdapter has no documentation description. src/adapter.ts">
-          <h3>documentation.public-function.description</h3>
-          <p><strong>warning</strong> — Exported function createSupabaseDbAdapter has no documentation description.</p>
-          <p class="muted"><code>src/adapter.ts:35</code></p>
-        </article><article class="item" data-search="documentation.public-function.description warning Exported function createSupabaseDbAdminAdapter has no documentation description. src/admin.ts">
-          <h3>documentation.public-function.description</h3>
-          <p><strong>warning</strong> — Exported function createSupabaseDbAdminAdapter has no documentation description.</p>
-          <p class="muted"><code>src/admin.ts:20</code></p>
-        </article><article class="item" data-search="documentation.public-function.description warning Exported function normalizeRealtimeEvent has no documentation description. src/realtime.ts">
-          <h3>documentation.public-function.description</h3>
-          <p><strong>warning</strong> — Exported function normalizeRealtimeEvent has no documentation description.</p>
-          <p class="muted"><code>src/realtime.ts:37</code></p>
-        </article>
-  </section>
+    <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
       <article class="item" data-search="src/access-token.ts src/errors.ts src/types.ts AUTHORIZATION_CLAIM createSupabaseOperationAccessTokenIssuer">
@@ -606,10 +591,10 @@
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-createsupabaseoperationaccesstokenissuer" data-search="createSupabaseOperationAccessTokenIssuer  function src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm. access-token.test.ts#issues no credential and never calls the signer for a deny decision SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions (options: SupabaseOperationAccessTokenIssuerOptions) =&gt; SupabaseOperationAccessTokenIssuer">
+  </article><article class="item" id="symbol-createsupabaseoperationaccesstokenissuer" data-search="createSupabaseOperationAccessTokenIssuer  function src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm.&#10;&#10;Use the issuer at the trusted host boundary to give one operation a short-lived credential. It&#10;issues a token only for an explicit `allow` authorization decision and binds the exact action and&#10;resource into the `ankh_authz` claim, which row level security policies must require. The&#10;technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime&#10;is short by default, and this package never holds a signing secret. Pass the returned&#10;`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential. access-token.test.ts#issues no credential and never calls the signer for a deny decision SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions (options: SupabaseOperationAccessTokenIssuerOptions) =&gt; SupabaseOperationAccessTokenIssuer">
     <h4>createSupabaseOperationAccessTokenIssuer</h4>
     
-    <p class="muted">function • <code>src/access-token.ts:67:1</code></p>
+    <p class="muted">function • <code>src/access-token.ts:75:1</code></p>
     <p>Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
 bound to one action and one resource.
 
@@ -630,7 +615,14 @@ surrounding whitespace or control characters are rejected rather than normalized
 
 Anything other than an explicit `allow` issues no credential. The signer is the only holder of
 signing authority, and its output is rejected unless it signs exactly the requested claims with
-a real signature algorithm.</p>
+a real signature algorithm.
+
+Use the issuer at the trusted host boundary to give one operation a short-lived credential. It
+issues a token only for an explicit `allow` authorization decision and binds the exact action and
+resource into the `ankh_authz` claim, which row level security policies must require. The
+technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime
+is short by default, and this package never holds a signing secret. Pass the returned
+`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential.</p>
     <p><strong>Security tests:</strong> <code>access-token.test.ts#issues no credential and never calls the signer for a deny decision</code></p>
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseOperationAccessTokenIssuer</li><li class="chip">SupabaseOperationAccessTokenIssuerOptions</li></ul></div>
@@ -655,11 +647,28 @@ a real signature algorithm.</p>
             </section>
             <section>
               <h3>src/adapter.ts</h3>
-              <article class="item" id="symbol-createsupabasedbadapter" data-search="createSupabaseDbAdapter  function src/adapter.ts  SupabaseDbAdapter SupabaseDbAdapterOptions (options: SupabaseDbAdapterOptions) =&gt; SupabaseDbAdapter">
+              <article class="item" id="symbol-createsupabasedbadapter" data-search="createSupabaseDbAdapter  function src/adapter.ts Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the&#10;Supabase REST API.&#10;&#10;The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:&#10;`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as&#10;`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`&#10;whose failures are mapped into the shared database error codes instead of raw provider errors.&#10;&#10;Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves&#10;them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a&#10;runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.&#10;&#10;Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the&#10;caller&#39;s verified identity so row level security applies, `schema` selects a non-default&#10;Postgres schema, and `fetch` replaces the global implementation. Update and delete require at&#10;least one valid filter and fail with a validation error otherwise. Realtime is optional and&#10;capability-based: pass `realtime: true` together with a `realtimeClient` to expose the&#10;`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist. SupabaseDbAdapter SupabaseDbAdapterOptions (options: SupabaseDbAdapterOptions) =&gt; SupabaseDbAdapter">
     <h4>createSupabaseDbAdapter</h4>
     
-    <p class="muted">function • <code>src/adapter.ts:35:1</code></p>
-    
+    <p class="muted">function • <code>src/adapter.ts:56:1</code></p>
+    <p>Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the
+Supabase REST API.
+
+The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:
+`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as
+`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`
+whose failures are mapped into the shared database error codes instead of raw provider errors.
+
+Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves
+them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a
+runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.
+
+Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the
+caller&#39;s verified identity so row level security applies, `schema` selects a non-default
+Postgres schema, and `fetch` replaces the global implementation. Update and delete require at
+least one valid filter and fail with a validation error otherwise. Realtime is optional and
+capability-based: pass `realtime: true` together with a `realtimeClient` to expose the
+`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseDbAdapter</li><li class="chip">SupabaseDbAdapterOptions</li></ul></div>
@@ -684,11 +693,25 @@ a real signature algorithm.</p>
             </section>
             <section>
               <h3>src/admin.ts</h3>
-              <article class="item" id="symbol-createsupabasedbadminadapter" data-search="createSupabaseDbAdminAdapter  function src/admin.ts  DbAdminAdapter SupabaseDbAdminAdapterOptions (options: SupabaseDbAdminAdapterOptions) =&gt; DbAdminAdapter">
+              <article class="item" id="symbol-createsupabasedbadminadapter" data-search="createSupabaseDbAdminAdapter  function src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which&#10;reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the&#10;failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does&#10;not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted&#10;server-side composition only. DbAdminAdapter SupabaseDbAdminAdapterOptions (options: SupabaseDbAdminAdapterOptions) =&gt; DbAdminAdapter">
     <h4>createSupabaseDbAdminAdapter</h4>
     
-    <p class="muted">function • <code>src/admin.ts:20:1</code></p>
-    
+    <p class="muted">function • <code>src/admin.ts:38:1</code></p>
+    <p>Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
+collection administration.
+
+The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,
+`deleteCollection` and the SQL generators `generateCreateCollectionSql` and
+`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and
+invalid input returns a failed `DbAdminResult` instead of SQL.
+
+By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
+result carries the statement for the schema owner to review and apply. Direct execution is
+explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
+reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
+failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
+not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
+server-side composition only.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">DbAdminAdapter</li><li class="chip">SupabaseDbAdminAdapterOptions</li></ul></div>
@@ -713,11 +736,21 @@ a real signature algorithm.</p>
             </section>
             <section>
               <h3>src/realtime.ts</h3>
-              <article class="item" id="symbol-normalizerealtimeevent" data-search="normalizeRealtimeEvent  function src/realtime.ts  DbChangeEvent SupabaseRealtimePayload (payload: SupabaseRealtimePayload, fallbackTable: string, fallbackSchema: string) =&gt; DbChangeEvent&lt;TRecord&gt; | null">
+              <article class="item" id="symbol-normalizerealtimeevent" data-search="normalizeRealtimeEvent  function src/realtime.ts Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.&#10;&#10;Realtime subscriptions are optional and exposed only when the adapter is created with&#10;`realtime: true` and a `realtimeClient`. Listeners registered through&#10;`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values&#10;produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`&#10;record, and `previousRecord` is present only when the provider sent the old row.&#10;&#10;`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns&#10;`null` for event types other than insert, update and delete, and falls back to the supplied&#10;table and schema when the payload omits them. DbChangeEvent SupabaseRealtimePayload (payload: SupabaseRealtimePayload, fallbackTable: string, fallbackSchema: string) =&gt; DbChangeEvent&lt;TRecord&gt; | null">
     <h4>normalizeRealtimeEvent</h4>
     
-    <p class="muted">function • <code>src/realtime.ts:37:1</code></p>
-    
+    <p class="muted">function • <code>src/realtime.ts:51:1</code></p>
+    <p>Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.
+
+Realtime subscriptions are optional and exposed only when the adapter is created with
+`realtime: true` and a `realtimeClient`. Listeners registered through
+`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values
+produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`
+record, and `previousRecord` is present only when the provider sent the old row.
+
+`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns
+`null` for event types other than insert, update and delete, and falls back to the supplied
+table and schema when the payload omits them.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">DbChangeEvent</li><li class="chip">SupabaseRealtimePayload</li></ul></div>
@@ -1618,9 +1651,9 @@ differs from the requested claims.</p>
         <section id="view-src-access-token-ts" class="view" data-view="src/access-token.ts" hidden>
     <section class="panel">
       <h2>src/access-token.ts</h2>
-      <article class="item" data-search="createSupabaseOperationAccessTokenIssuer src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm. access-token.test.ts#issues no credential and never calls the signer for a deny decision">
+      <article class="item" data-search="createSupabaseOperationAccessTokenIssuer src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm.&#10;&#10;Use the issuer at the trusted host boundary to give one operation a short-lived credential. It&#10;issues a token only for an explicit `allow` authorization decision and binds the exact action and&#10;resource into the `ankh_authz` claim, which row level security policies must require. The&#10;technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime&#10;is short by default, and this package never holds a signing secret. Pass the returned&#10;`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential. access-token.test.ts#issues no credential and never calls the signer for a deny decision">
     <h3>createSupabaseOperationAccessTokenIssuer</h3>
-    <p class="muted"><code>src/access-token.ts:67:1</code></p>
+    <p class="muted"><code>src/access-token.ts:75:1</code></p>
     <p>Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
 bound to one action and one resource.
 
@@ -1641,156 +1674,194 @@ surrounding whitespace or control characters are rejected rather than normalized
 
 Anything other than an explicit `allow` issues no credential. The signer is the only holder of
 signing authority, and its output is rejected unless it signs exactly the requested claims with
-a real signature algorithm.</p>
+a real signature algorithm.
+
+Use the issuer at the trusted host boundary to give one operation a short-lived credential. It
+issues a token only for an explicit `allow` authorization decision and binds the exact action and
+resource into the `ankh_authz` claim, which row level security policies must require. The
+technical `enforcementRole` and the `signer` are fixed at composition time, the token lifetime
+is short by default, and this package never holds a signing secret. Pass the returned
+`accessToken` to `createSupabaseDbAdapter` to execute the operation under that credential.</p>
 <p><strong>Security tests:</strong> <code>access-token.test.ts#issues no credential and never calls the signer for a deny decision</code></p></article><article class="item" data-search="signClaims src/access-token.ts ">
     <h3>signClaims</h3>
-    <p class="muted"><code>src/access-token.ts:98:1</code></p>
+    <p class="muted"><code>src/access-token.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="snapshotClaims src/access-token.ts ">
     <h3>snapshotClaims</h3>
-    <p class="muted"><code>src/access-token.ts:115:1</code></p>
+    <p class="muted"><code>src/access-token.ts:123:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="providerFailure src/access-token.ts ">
     <h3>providerFailure</h3>
-    <p class="muted"><code>src/access-token.ts:126:1</code></p>
+    <p class="muted"><code>src/access-token.ts:134:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateEnforcementRole src/access-token.ts ">
     <h3>validateEnforcementRole</h3>
-    <p class="muted"><code>src/access-token.ts:134:1</code></p>
+    <p class="muted"><code>src/access-token.ts:142:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateTtl src/access-token.ts ">
     <h3>validateTtl</h3>
-    <p class="muted"><code>src/access-token.ts:150:1</code></p>
+    <p class="muted"><code>src/access-token.ts:158:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="requireExact src/access-token.ts ">
     <h3>requireExact</h3>
-    <p class="muted"><code>src/access-token.ts:158:1</code></p>
+    <p class="muted"><code>src/access-token.ts:166:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="toIssuedAt src/access-token.ts ">
     <h3>toIssuedAt</h3>
-    <p class="muted"><code>src/access-token.ts:169:1</code></p>
+    <p class="muted"><code>src/access-token.ts:177:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createClaims src/access-token.ts ">
     <h3>createClaims</h3>
-    <p class="muted"><code>src/access-token.ts:178:1</code></p>
+    <p class="muted"><code>src/access-token.ts:186:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isFaithfullySigned src/access-token.ts ">
     <h3>isFaithfullySigned</h3>
-    <p class="muted"><code>src/access-token.ts:204:1</code></p>
+    <p class="muted"><code>src/access-token.ts:212:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="decodeSegment src/access-token.ts ">
     <h3>decodeSegment</h3>
-    <p class="muted"><code>src/access-token.ts:215:1</code></p>
+    <p class="muted"><code>src/access-token.ts:223:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/access-token.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/access-token.ts:227:1</code></p>
+    <p class="muted"><code>src/access-token.ts:235:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="sameJson src/access-token.ts ">
     <h3>sameJson</h3>
-    <p class="muted"><code>src/access-token.ts:232:1</code></p>
+    <p class="muted"><code>src/access-token.ts:240:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-adapter-ts" class="view" data-view="src/adapter.ts" hidden>
     <section class="panel">
       <h2>src/adapter.ts</h2>
-      <article class="item" data-search="createSupabaseDbAdapter src/adapter.ts ">
+      <article class="item" data-search="createSupabaseDbAdapter src/adapter.ts Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the&#10;Supabase REST API.&#10;&#10;The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:&#10;`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as&#10;`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`&#10;whose failures are mapped into the shared database error codes instead of raw provider errors.&#10;&#10;Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves&#10;them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a&#10;runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.&#10;&#10;Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the&#10;caller&#39;s verified identity so row level security applies, `schema` selects a non-default&#10;Postgres schema, and `fetch` replaces the global implementation. Update and delete require at&#10;least one valid filter and fail with a validation error otherwise. Realtime is optional and&#10;capability-based: pass `realtime: true` together with a `realtimeClient` to expose the&#10;`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.">
     <h3>createSupabaseDbAdapter</h3>
-    <p class="muted"><code>src/adapter.ts:35:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/adapter.ts:56:1</code></p>
+    <p>Creates the Supabase-backed `DbAdapter` that executes canonical database operations over the
+Supabase REST API.
+
+The adapter implements the provider-neutral `DbAdapter` contract from `@ankhorage/contracts/db`:
+`select`, `findById`, `insert`, `update` and `delete`. It receives only canonical inputs such as
+`DbSelectInput`, `DbInsertInput`, `DbUpdateInput` and `DbDeleteInput`, and returns a `DbResult`
+whose failures are mapped into the shared database error codes instead of raw provider errors.
+
+Component events, form DTOs and Studio action mappings are not handled here. Runtime resolves
+them into canonical `DbAdapter` calls before this adapter is reached, so `form.submit` becomes a
+runtime command and then `DbAdapter.insert()`. The adapter exports no form or action handlers.
+
+Configure it with the project `url` and `anonKey`. An optional `accessToken` carries the
+caller&#39;s verified identity so row level security applies, `schema` selects a non-default
+Postgres schema, and `fetch` replaces the global implementation. Update and delete require at
+least one valid filter and fail with a validation error otherwise. Realtime is optional and
+capability-based: pass `realtime: true` together with a `realtimeClient` to expose the
+`realtime` API, otherwise `capabilities.realtime` is `false` and no subscriptions exist.</p>
 </article><article class="item" data-search="createBaseAdapter src/adapter.ts ">
     <h3>createBaseAdapter</h3>
-    <p class="muted"><code>src/adapter.ts:48:1</code></p>
+    <p class="muted"><code>src/adapter.ts:69:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="deleteRows src/adapter.ts ">
     <h3>deleteRows</h3>
-    <p class="muted"><code>src/adapter.ts:73:1</code></p>
+    <p class="muted"><code>src/adapter.ts:94:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="findRowById src/adapter.ts ">
     <h3>findRowById</h3>
-    <p class="muted"><code>src/adapter.ts:83:1</code></p>
+    <p class="muted"><code>src/adapter.ts:104:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="insertRows src/adapter.ts ">
     <h3>insertRows</h3>
-    <p class="muted"><code>src/adapter.ts:106:1</code></p>
+    <p class="muted"><code>src/adapter.ts:127:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeConfig src/adapter.ts ">
     <h3>normalizeConfig</h3>
-    <p class="muted"><code>src/adapter.ts:117:1</code></p>
+    <p class="muted"><code>src/adapter.ts:138:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="requestRows src/adapter.ts ">
     <h3>requestRows</h3>
-    <p class="muted"><code>src/adapter.ts:138:1</code></p>
+    <p class="muted"><code>src/adapter.ts:159:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="selectRows src/adapter.ts ">
     <h3>selectRows</h3>
-    <p class="muted"><code>src/adapter.ts:170:1</code></p>
+    <p class="muted"><code>src/adapter.ts:191:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="updateRows src/adapter.ts ">
     <h3>updateRows</h3>
-    <p class="muted"><code>src/adapter.ts:177:1</code></p>
+    <p class="muted"><code>src/adapter.ts:198:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateRequiredFilters src/adapter.ts ">
     <h3>validateRequiredFilters</h3>
-    <p class="muted"><code>src/adapter.ts:190:1</code></p>
+    <p class="muted"><code>src/adapter.ts:211:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createHeaders src/adapter.ts ">
     <h3>createHeaders</h3>
-    <p class="muted"><code>src/adapter.ts:209:1</code></p>
+    <p class="muted"><code>src/adapter.ts:230:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readJsonBody src/adapter.ts ">
     <h3>readJsonBody</h3>
-    <p class="muted"><code>src/adapter.ts:226:1</code></p>
+    <p class="muted"><code>src/adapter.ts:247:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeRecords src/adapter.ts ">
     <h3>normalizeRecords</h3>
-    <p class="muted"><code>src/adapter.ts:236:1</code></p>
+    <p class="muted"><code>src/adapter.ts:257:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/adapter.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/adapter.ts:242:1</code></p>
+    <p class="muted"><code>src/adapter.ts:263:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-admin-ts" class="view" data-view="src/admin.ts" hidden>
     <section class="panel">
       <h2>src/admin.ts</h2>
-      <article class="item" data-search="createSupabaseDbAdminAdapter src/admin.ts ">
+      <article class="item" data-search="createSupabaseDbAdminAdapter src/admin.ts Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for&#10;collection administration.&#10;&#10;The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,&#10;`deleteCollection` and the SQL generators `generateCreateCollectionSql` and&#10;`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and&#10;invalid input returns a failed `DbAdminResult` instead of SQL.&#10;&#10;By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the&#10;result carries the statement for the schema owner to review and apply. Direct execution is&#10;explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which&#10;reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the&#10;failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does&#10;not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted&#10;server-side composition only.">
     <h3>createSupabaseDbAdminAdapter</h3>
-    <p class="muted"><code>src/admin.ts:20:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/admin.ts:38:1</code></p>
+    <p>Creates the Supabase-backed `DbAdminAdapter` that generates, and optionally executes, SQL for
+collection administration.
+
+The admin adapter implements the portable `DbAdminAdapter` contract: `createCollection`,
+`deleteCollection` and the SQL generators `generateCreateCollectionSql` and
+`generateDeleteCollectionSql`. Identifiers are validated and quoted before SQL is produced, and
+invalid input returns a failed `DbAdminResult` instead of SQL.
+
+By default the adapter only generates SQL, so `capabilities.directExecution` is `false` and the
+result carries the statement for the schema owner to review and apply. Direct execution is
+explicit: set `execute: true` and supply both an `executeSql` function owned by the host, which
+reports the outcome as a `DbAdminSqlExecutionResult`, and a `serviceRoleKey`. Without them the
+failed result reports `execution_not_configured` or `missing_service_role_key`. The adapter does
+not provision projects, credentials or migrations. Keep the `serviceRoleKey` on trusted
+server-side composition only.</p>
 </article><article class="item" data-search="normalizeAdminConfig src/admin.ts ">
     <h3>normalizeAdminConfig</h3>
-    <p class="muted"><code>src/admin.ts:61:1</code></p>
+    <p class="muted"><code>src/admin.ts:79:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="generateCreateCollectionSql src/admin.ts ">
     <h3>generateCreateCollectionSql</h3>
-    <p class="muted"><code>src/admin.ts:79:1</code></p>
+    <p class="muted"><code>src/admin.ts:97:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="generateDeleteCollectionSql src/admin.ts ">
     <h3>generateDeleteCollectionSql</h3>
-    <p class="muted"><code>src/admin.ts:107:1</code></p>
+    <p class="muted"><code>src/admin.ts:125:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="executeSql src/admin.ts ">
     <h3>executeSql</h3>
-    <p class="muted"><code>src/admin.ts:125:1</code></p>
+    <p class="muted"><code>src/admin.ts:143:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="formatField src/admin.ts ">
     <h3>formatField</h3>
-    <p class="muted"><code>src/admin.ts:156:1</code></p>
+    <p class="muted"><code>src/admin.ts:174:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mapFieldType src/admin.ts ">
     <h3>mapFieldType</h3>
-    <p class="muted"><code>src/admin.ts:166:1</code></p>
+    <p class="muted"><code>src/admin.ts:184:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="formatDefaultValue src/admin.ts ">
     <h3>formatDefaultValue</h3>
-    <p class="muted"><code>src/admin.ts:183:1</code></p>
+    <p class="muted"><code>src/admin.ts:201:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createAdminError src/admin.ts ">
     <h3>createAdminError</h3>
-    <p class="muted"><code>src/admin.ts:199:1</code></p>
+    <p class="muted"><code>src/admin.ts:217:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -1875,33 +1946,43 @@ a real signature algorithm.</p>
     <h3>createRealtimeApi</h3>
     <p class="muted"><code>src/realtime.ts:20:1</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="normalizeRealtimeEvent src/realtime.ts ">
+</article><article class="item" data-search="normalizeRealtimeEvent src/realtime.ts Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.&#10;&#10;Realtime subscriptions are optional and exposed only when the adapter is created with&#10;`realtime: true` and a `realtimeClient`. Listeners registered through&#10;`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values&#10;produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`&#10;record, and `previousRecord` is present only when the provider sent the old row.&#10;&#10;`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns&#10;`null` for event types other than insert, update and delete, and falls back to the supplied&#10;table and schema when the payload omits them.">
     <h3>normalizeRealtimeEvent</h3>
-    <p class="muted"><code>src/realtime.ts:37:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/realtime.ts:51:1</code></p>
+    <p>Converts a Supabase `postgres_changes` payload into a canonical `DbChangeEvent`.
+
+Realtime subscriptions are optional and exposed only when the adapter is created with
+`realtime: true` and a `realtimeClient`. Listeners registered through
+`subscribeToCollection` and `subscribeToRecord` receive provider-neutral `DbChangeEvent` values
+produced by this function: `kind` is `insert`, `update` or `delete`, deletes carry a `null`
+record, and `previousRecord` is present only when the provider sent the old row.
+
+`normalizeRealtimeEvent` is also exported for hosts that own their Supabase channel. It returns
+`null` for event types other than insert, update and delete, and falls back to the supplied
+table and schema when the payload omits them.</p>
 </article><article class="item" data-search="createCollectionSubscription src/realtime.ts ">
     <h3>createCollectionSubscription</h3>
-    <p class="muted"><code>src/realtime.ts:57:1</code></p>
+    <p class="muted"><code>src/realtime.ts:71:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createRecordSubscription src/realtime.ts ">
     <h3>createRecordSubscription</h3>
-    <p class="muted"><code>src/realtime.ts:67:1</code></p>
+    <p class="muted"><code>src/realtime.ts:81:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createSubscription src/realtime.ts ">
     <h3>createSubscription</h3>
-    <p class="muted"><code>src/realtime.ts:86:1</code></p>
+    <p class="muted"><code>src/realtime.ts:100:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/realtime.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/realtime.ts:108:1</code></p>
+    <p class="muted"><code>src/realtime.ts:122:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeKind src/realtime.ts ">
     <h3>normalizeKind</h3>
-    <p class="muted"><code>src/realtime.ts:112:1</code></p>
+    <p class="muted"><code>src/realtime.ts:126:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeRecord src/realtime.ts ">
     <h3>normalizeRecord</h3>
-    <p class="muted"><code>src/realtime.ts:125:1</code></p>
+    <p class="muted"><code>src/realtime.ts:139:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
