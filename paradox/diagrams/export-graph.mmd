@@ -1,4 +1,5 @@
 graph LR
+  module_src_access_token_ts["src/access-token.ts"]
   module_src_adapter_ts["src/adapter.ts"]
   module_src_admin_ts["src/admin.ts"]
   module_src_errors_ts["src/errors.ts"]
@@ -7,6 +8,8 @@ graph LR
   module_src_realtime_ts["src/realtime.ts"]
   module_src_types_ts["src/types.ts"]
   module_src_validation_ts["src/validation.ts"]
+  export_AUTHORIZATION_CLAIM["AUTHORIZATION_CLAIM"]
+  module_src_access_token_ts --> export_AUTHORIZATION_CLAIM
   export_createSupabaseDbAdapter["createSupabaseDbAdapter"]
   module_src_adapter_ts --> export_createSupabaseDbAdapter
   export_createSupabaseDbAdapter -.-> export_SupabaseDbAdapter
@@ -15,6 +18,10 @@ graph LR
   module_src_admin_ts --> export_createSupabaseDbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-> export_DbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-> export_SupabaseDbAdminAdapterOptions
+  export_createSupabaseOperationAccessTokenIssuer["createSupabaseOperationAccessTokenIssuer"]
+  module_src_access_token_ts --> export_createSupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-> export_SupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-> export_SupabaseOperationAccessTokenIssuerOptions
   export_DbAdminAdapter["DbAdminAdapter"]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --> export_DbAdminAdapter
   export_DbAdminAdapter -.-> export_DbAdminResult
@@ -67,6 +74,19 @@ graph LR
   export_SupabaseDbAdminAdapterOptions["SupabaseDbAdminAdapterOptions"]
   module_src_types_ts --> export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-> export_DbAdminSqlExecutionResult
+  export_SupabaseOperationAccessToken["SupabaseOperationAccessToken"]
+  module_src_types_ts --> export_SupabaseOperationAccessToken
+  export_SupabaseOperationAccessTokenInput["SupabaseOperationAccessTokenInput"]
+  module_src_types_ts --> export_SupabaseOperationAccessTokenInput
+  export_SupabaseOperationAccessTokenIssuer["SupabaseOperationAccessTokenIssuer"]
+  module_src_types_ts --> export_SupabaseOperationAccessTokenIssuer
+  export_SupabaseOperationAccessTokenIssuerOptions["SupabaseOperationAccessTokenIssuerOptions"]
+  module_src_types_ts --> export_SupabaseOperationAccessTokenIssuerOptions
+  export_SupabaseOperationAccessTokenIssuerOptions -.-> export_SupabaseOperationTokenSigner
+  export_SupabaseOperationTokenClaims["SupabaseOperationTokenClaims"]
+  module_src_types_ts --> export_SupabaseOperationTokenClaims
+  export_SupabaseOperationTokenSigner["SupabaseOperationTokenSigner"]
+  module_src_types_ts --> export_SupabaseOperationTokenSigner
   export_SupabaseRealtimeClient["SupabaseRealtimeClient"]
   module_src_types_ts --> export_SupabaseRealtimeClient
   export_SupabaseRealtimePayload["SupabaseRealtimePayload"]

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.1.2",
+      "value": "v2.2.0",
       "color": "cb3837"
     },
     {
@@ -99,6 +99,18 @@
   ],
   "modules": [
     {
+      "path": "src/access-token.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/errors.ts",
+        "src/types.ts"
+      ],
+      "exports": [
+        "AUTHORIZATION_CLAIM",
+        "createSupabaseOperationAccessTokenIssuer"
+      ]
+    },
+    {
       "path": "src/adapter.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -138,8 +150,10 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "AUTHORIZATION_CLAIM",
         "createSupabaseDbAdapter",
         "createSupabaseDbAdminAdapter",
+        "createSupabaseOperationAccessTokenIssuer",
         "DbAdminAdapter",
         "DbAdminResult",
         "DbAdminSqlExecutionResult",
@@ -159,6 +173,12 @@
         "SupabaseDbAdapterOptions",
         "SupabaseDbAdminAdapter",
         "SupabaseDbAdminAdapterOptions",
+        "SupabaseOperationAccessToken",
+        "SupabaseOperationAccessTokenInput",
+        "SupabaseOperationAccessTokenIssuer",
+        "SupabaseOperationAccessTokenIssuerOptions",
+        "SupabaseOperationTokenClaims",
+        "SupabaseOperationTokenSigner",
         "SupabaseRealtimeClient",
         "SupabaseRealtimePayload"
       ]
@@ -196,6 +216,12 @@
         "SupabaseDbAdapterOptions",
         "SupabaseDbAdminAdapter",
         "SupabaseDbAdminAdapterOptions",
+        "SupabaseOperationAccessToken",
+        "SupabaseOperationAccessTokenInput",
+        "SupabaseOperationAccessTokenIssuer",
+        "SupabaseOperationAccessTokenIssuerOptions",
+        "SupabaseOperationTokenClaims",
+        "SupabaseOperationTokenSigner",
         "SupabaseRealtimeChannel",
         "SupabaseRealtimeClient",
         "SupabaseRealtimePayload"
@@ -215,6 +241,28 @@
     }
   ],
   "exports": [
+    {
+      "name": "AUTHORIZATION_CLAIM",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/access-token.ts",
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 15,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "createSupabaseDbAdapter",
       "title": null,
@@ -287,6 +335,47 @@
             }
           ],
           "returnType": "DbAdminAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createSupabaseOperationAccessTokenIssuer",
+      "title": null,
+      "description": "Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token\nbound to one action and one resource.\n\nComposition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned\n`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this\npackage never holds a signing secret. The enforcement role is a database identity used by\nPostgREST role switching, not an application role. It must be provisioned by the schema owner\nwith no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.\n\nEmitting the claim does not enforce anything by itself. The provider policy must fail closed:\ngrant the enforcement role nothing except what policies allow, and have those policies require\nthe `ankh_authz` claim to match the exact action and the complete resource of the row. The\ntrusted host must supply a complete, tenant-qualified resource, or the tenant resource for list\nand create operations; an id that is unique only within one tenant is not sufficient.\n\nPrincipal, action and resource identities are bound verbatim. Values that are empty or carry\nsurrounding whitespace or control characters are rejected rather than normalized.\n\nAnything other than an explicit `allow` issues no credential. The signer is the only holder of\nsigning authority, and its output is rejected unless it signs exactly the requested claims with\na real signature algorithm.",
+      "isReadme": false,
+      "see": [],
+      "security": [
+        "access-token.test.ts#issues no credential and never calls the signer for a deny decision"
+      ],
+      "kind": "function",
+      "modulePath": "src/access-token.ts",
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 67,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SupabaseOperationAccessTokenIssuer",
+        "SupabaseOperationAccessTokenIssuerOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: SupabaseOperationAccessTokenIssuerOptions) => SupabaseOperationAccessTokenIssuer",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "SupabaseOperationAccessTokenIssuerOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "SupabaseOperationAccessTokenIssuer",
           "returnDescription": null
         }
       ],
@@ -388,7 +477,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 65,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -882,7 +971,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 76,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
@@ -904,7 +993,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 47,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -978,7 +1067,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 77,
+        "line": 82,
         "column": 1
       },
       "exportPaths": [
@@ -1000,7 +1089,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 57,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -1050,6 +1139,242 @@
       "structuredRows": []
     },
     {
+      "name": "SupabaseOperationAccessToken",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 142,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessToken",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expiresAt",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SupabaseOperationAccessTokenInput",
+      "title": null,
+      "description": "Per-call input: the trusted host's authorization request and explicit decision.\n\nThe resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into\nthe token, so an id that is only unique within one tenant is not sufficient.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 136,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "decision",
+          "kind": "property",
+          "type": "AuthorizationDecision",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "request",
+          "kind": "property",
+          "type": "AuthorizationDecisionRequest",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SupabaseOperationAccessTokenIssuer",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 148,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SupabaseOperationAccessTokenIssuerOptions",
+      "title": null,
+      "description": "Composition-time options for the operation access token issuer.\n\n`enforcementRole` names the dedicated least-privilege database role that the provider policy\ngrants to operation-scoped credentials. `signer` is the host-owned signer. Neither can be chosen\nper call.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 123,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SupabaseOperationTokenSigner"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "enforcementRole",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "now",
+          "kind": "property",
+          "type": "(() => number) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "signer",
+          "kind": "property",
+          "type": "SupabaseOperationTokenSigner",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ttlSeconds",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SupabaseOperationTokenClaims",
+      "title": null,
+      "description": "Claims the issuer asks a host-owned signer to sign for one allowed operation.\n\n`role` is the dedicated technical enforcement role configured at composition time. It is a\ndatabase identity for PostgREST role switching, not an application or business role. The\n`ankh_authz` claim carries the exact authorized action and resource.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 91,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "ankh_authz",
+          "kind": "property",
+          "type": "{ readonly action: string; readonly effect: \"allow\"; readonly resource: { readonly id: string; readonly kind: string; }; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "exp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "iat",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "jti",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "role",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sub",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SupabaseOperationTokenSigner",
+      "title": null,
+      "description": "Host-owned signer that turns issuer-built claims into a compact signed JWT.\n\nThe signer lives at the trusted credential-issuance boundary and holds the signing authority,\nfor example a Supabase signing key or a KMS-backed asymmetric key. It receives only the claims\nbuilt by the issuer and must sign them unchanged; the issuer rejects a token whose payload\ndiffers from the requested claims.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types.ts",
+      "sourceLocation": {
+        "filePath": "src/types.ts",
+        "line": 112,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "SupabaseRealtimeClient",
       "title": null,
       "description": null,
@@ -1060,7 +1385,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 25,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -1097,7 +1422,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -1161,6 +1486,151 @@
   ],
   "components": [],
   "sourceFunctions": [
+    {
+      "name": "createSupabaseOperationAccessTokenIssuer",
+      "description": "Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token\nbound to one action and one resource.\n\nComposition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned\n`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this\npackage never holds a signing secret. The enforcement role is a database identity used by\nPostgREST role switching, not an application role. It must be provisioned by the schema owner\nwith no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.\n\nEmitting the claim does not enforce anything by itself. The provider policy must fail closed:\ngrant the enforcement role nothing except what policies allow, and have those policies require\nthe `ankh_authz` claim to match the exact action and the complete resource of the row. The\ntrusted host must supply a complete, tenant-qualified resource, or the tenant resource for list\nand create operations; an id that is unique only within one tenant is not sufficient.\n\nPrincipal, action and resource identities are bound verbatim. Values that are empty or carry\nsurrounding whitespace or control characters are rejected rather than normalized.\n\nAnything other than an explicit `allow` issues no credential. The signer is the only holder of\nsigning authority, and its output is rejected unless it signs exactly the requested claims with\na real signature algorithm.",
+      "see": [],
+      "security": [
+        "access-token.test.ts#issues no credential and never calls the signer for a deny decision"
+      ],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "signClaims",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "snapshotClaims",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "providerFailure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateEnforcementRole",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateTtl",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "requireExact",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "toIssuedAt",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "createClaims",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFaithfullySigned",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeSegment",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 215,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 227,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameJson",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/access-token.ts",
+        "line": 232,
+        "column": 1
+      }
+    },
     {
       "name": "createSupabaseDbAdapter",
       "description": null,
@@ -1753,6 +2223,14 @@
     },
     {
       "kind": "export",
+      "name": "createSupabaseOperationAccessTokenIssuer",
+      "sourcePath": "src/access-token.ts",
+      "symbolName": "createSupabaseOperationAccessTokenIssuer",
+      "description": "Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token\nbound to one action and one resource.\n\nComposition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned\n`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this\npackage never holds a signing secret. The enforcement role is a database identity used by\nPostgREST role switching, not an application role. It must be provisioned by the schema owner\nwith no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.\n\nEmitting the claim does not enforce anything by itself. The provider policy must fail closed:\ngrant the enforcement role nothing except what policies allow, and have those policies require\nthe `ankh_authz` claim to match the exact action and the complete resource of the row. The\ntrusted host must supply a complete, tenant-qualified resource, or the tenant resource for list\nand create operations; an id that is unique only within one tenant is not sufficient.\n\nPrincipal, action and resource identities are bound verbatim. Values that are empty or carry\nsurrounding whitespace or control characters are rejected rather than normalized.\n\nAnything other than an explicit `allow` issues no credential. The signer is the only holder of\nsigning authority, and its output is rejected unless it signs exactly the requested claims with\na real signature algorithm.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "normalizeRealtimeEvent",
       "sourcePath": "src/realtime.ts",
       "symbolName": "normalizeRealtimeEvent",
@@ -1762,6 +2240,16 @@
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/access-token.ts",
+        "toPath": "src/errors.ts",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromPath": "src/access-token.ts",
+        "toPath": "src/types.ts",
+        "sourcePath": "src/access-token.ts"
+      },
       {
         "fromPath": "src/adapter.ts",
         "toPath": "src/errors.ts",
@@ -1796,6 +2284,11 @@
         "fromPath": "src/admin.ts",
         "toPath": "src/validation.ts",
         "sourcePath": "src/admin.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/access-token.ts",
+        "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/index.ts",
@@ -1834,6 +2327,114 @@
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "createSupabaseOperationAccessTokenIssuer",
+        "toSymbol": "validateEnforcementRole",
+        "callExpression": "validateEnforcementRole",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseOperationAccessTokenIssuer",
+        "toSymbol": "validateTtl",
+        "callExpression": "validateTtl",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "createDbError",
+        "callExpression": "createDbError",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "createClaims",
+        "callExpression": "createClaims",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "now",
+        "callExpression": "now",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "signClaims",
+        "callExpression": "signClaims",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "signClaims",
+        "toSymbol": "snapshotClaims",
+        "callExpression": "snapshotClaims",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "signClaims",
+        "toSymbol": "signer",
+        "callExpression": "signer",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "signClaims",
+        "toSymbol": "isFaithfullySigned",
+        "callExpression": "isFaithfullySigned",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "signClaims",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "providerFailure",
+        "toSymbol": "createDbError",
+        "callExpression": "createDbError",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "createClaims",
+        "toSymbol": "toIssuedAt",
+        "callExpression": "toIssuedAt",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "createClaims",
+        "toSymbol": "requireExact",
+        "callExpression": "requireExact",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "isFaithfullySigned",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "isFaithfullySigned",
+        "toSymbol": "sameJson",
+        "callExpression": "sameJson",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "sameJson",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "src/access-token.ts",
+        "toSymbol": "sameJson",
+        "callExpression": "sameJson",
+        "sourcePath": "src/access-token.ts"
+      },
       {
         "fromSymbol": "createSupabaseDbAdapter",
         "toSymbol": "normalizeConfig",
@@ -2371,6 +2972,16 @@
     ],
     "typeReferences": [
       {
+        "fromSymbol": "createSupabaseOperationAccessTokenIssuer",
+        "toType": "SupabaseOperationAccessTokenIssuer",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseOperationAccessTokenIssuer",
+        "toType": "SupabaseOperationAccessTokenIssuerOptions",
+        "sourcePath": "src/access-token.ts"
+      },
+      {
         "fromSymbol": "createSupabaseDbAdapter",
         "toType": "SupabaseDbAdapter",
         "sourcePath": "src/adapter.ts"
@@ -2413,6 +3024,21 @@
       {
         "fromSymbol": "SupabaseDbAdminAdapterOptions",
         "toType": "DbAdminSqlExecutionResult",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseOperationAccessTokenInput",
+        "toType": "AuthorizationDecision",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseOperationAccessTokenInput",
+        "toType": "AuthorizationDecisionRequest",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseOperationAccessTokenIssuerOptions",
+        "toType": "SupabaseOperationTokenSigner",
         "sourcePath": "src/types.ts"
       },
       {

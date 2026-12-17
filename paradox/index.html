@@ -128,6 +128,11 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/access-token.ts">
+      src/access-token.ts
+      <small>13 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/adapter.ts">
       src/adapter.ts
       <small>14 functions</small>
@@ -167,9 +172,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>23</strong><span class="muted">public exports</span></div>
+        <div><strong>31</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>8</strong><span class="muted">modules</span></div>
+        <div><strong>9</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -197,7 +202,12 @@
   </section>
     <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/adapter.ts src/errors.ts src/query.ts src/realtime.ts src/types.ts src/validation.ts createSupabaseDbAdapter">
+      <article class="item" data-search="src/access-token.ts src/errors.ts src/types.ts AUTHORIZATION_CLAIM createSupabaseOperationAccessTokenIssuer">
+    <h3>src/access-token.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/errors.ts</code>, <code>src/types.ts</code></p>
+    <p><strong>Exports:</strong> <code>AUTHORIZATION_CLAIM</code>, <code>createSupabaseOperationAccessTokenIssuer</code></p>
+  </article><article class="item" data-search="src/adapter.ts src/errors.ts src/query.ts src/realtime.ts src/types.ts src/validation.ts createSupabaseDbAdapter">
     <h3>src/adapter.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/errors.ts</code>, <code>src/query.ts</code>, <code>src/realtime.ts</code>, <code>src/types.ts</code>, <code>src/validation.ts</code></p>
@@ -212,11 +222,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createDbError</code>, <code>mapHttpError</code>, <code>mapNetworkError</code></p>
-  </article><article class="item" data-search="src/index.ts createSupabaseDbAdapter createSupabaseDbAdminAdapter DbAdminAdapter DbAdminResult DbAdminSqlExecutionResult DbChangeEvent DbChangeKind DbChangeListener DbCollectionDefinition DbCollectionReference DbCollectionSubscriptionInput DbFieldDefinition DbFieldType DbRealtimeAdapter DbRecordSubscriptionInput DbSubscription normalizeRealtimeEvent SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseRealtimeClient SupabaseRealtimePayload">
+  </article><article class="item" data-search="src/index.ts AUTHORIZATION_CLAIM createSupabaseDbAdapter createSupabaseDbAdminAdapter createSupabaseOperationAccessTokenIssuer DbAdminAdapter DbAdminResult DbAdminSqlExecutionResult DbChangeEvent DbChangeKind DbChangeListener DbCollectionDefinition DbCollectionReference DbCollectionSubscriptionInput DbFieldDefinition DbFieldType DbRealtimeAdapter DbRecordSubscriptionInput DbSubscription normalizeRealtimeEvent SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeClient SupabaseRealtimePayload">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createSupabaseDbAdapter</code>, <code>createSupabaseDbAdminAdapter</code>, <code>DbAdminAdapter</code>, <code>DbAdminResult</code>, <code>DbAdminSqlExecutionResult</code>, <code>DbChangeEvent</code>, <code>DbChangeKind</code>, <code>DbChangeListener</code>, <code>DbCollectionDefinition</code>, <code>DbCollectionReference</code>, <code>DbCollectionSubscriptionInput</code>, <code>DbFieldDefinition</code>, <code>DbFieldType</code>, <code>DbRealtimeAdapter</code>, <code>DbRecordSubscriptionInput</code>, <code>DbSubscription</code>, <code>normalizeRealtimeEvent</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
+    <p><strong>Exports:</strong> <code>AUTHORIZATION_CLAIM</code>, <code>createSupabaseDbAdapter</code>, <code>createSupabaseDbAdminAdapter</code>, <code>createSupabaseOperationAccessTokenIssuer</code>, <code>DbAdminAdapter</code>, <code>DbAdminResult</code>, <code>DbAdminSqlExecutionResult</code>, <code>DbChangeEvent</code>, <code>DbChangeKind</code>, <code>DbChangeListener</code>, <code>DbCollectionDefinition</code>, <code>DbCollectionReference</code>, <code>DbCollectionSubscriptionInput</code>, <code>DbFieldDefinition</code>, <code>DbFieldType</code>, <code>DbRealtimeAdapter</code>, <code>DbRecordSubscriptionInput</code>, <code>DbSubscription</code>, <code>normalizeRealtimeEvent</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
   </article><article class="item" data-search="src/query.ts src/validation.ts buildMutationUrl buildSelectUrl">
     <h3>src/query.ts</h3>
     <p class="muted">Referenced module</p>
@@ -227,11 +237,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types.ts</code>, <code>src/validation.ts</code></p>
     <p><strong>Exports:</strong> <code>createRealtimeApi</code>, <code>normalizeRealtimeEvent</code></p>
-  </article><article class="item" data-search="src/types.ts DbAdminSqlExecutionResult SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseRealtimeChannel SupabaseRealtimeClient SupabaseRealtimePayload">
+  </article><article class="item" data-search="src/types.ts DbAdminSqlExecutionResult SupabaseDbAdapter SupabaseDbAdapterOptions SupabaseDbAdminAdapter SupabaseDbAdminAdapterOptions SupabaseOperationAccessToken SupabaseOperationAccessTokenInput SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions SupabaseOperationTokenClaims SupabaseOperationTokenSigner SupabaseRealtimeChannel SupabaseRealtimeClient SupabaseRealtimePayload">
     <h3>src/types.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>DbAdminSqlExecutionResult</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseRealtimeChannel</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
+    <p><strong>Exports:</strong> <code>DbAdminSqlExecutionResult</code>, <code>SupabaseDbAdapter</code>, <code>SupabaseDbAdapterOptions</code>, <code>SupabaseDbAdminAdapter</code>, <code>SupabaseDbAdminAdapterOptions</code>, <code>SupabaseOperationAccessToken</code>, <code>SupabaseOperationAccessTokenInput</code>, <code>SupabaseOperationAccessTokenIssuer</code>, <code>SupabaseOperationAccessTokenIssuerOptions</code>, <code>SupabaseOperationTokenClaims</code>, <code>SupabaseOperationTokenSigner</code>, <code>SupabaseRealtimeChannel</code>, <code>SupabaseRealtimeClient</code>, <code>SupabaseRealtimePayload</code></p>
   </article><article class="item" data-search="src/validation.ts quoteIdentifier validateFilters validateIdentifier validateKey validateUrl">
     <h3>src/validation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -585,6 +595,65 @@
   </article>
             </section>
             <section>
+              <h3>src/access-token.ts</h3>
+              <article class="item" id="symbol-authorization-claim" data-search="AUTHORIZATION_CLAIM  value src/access-token.ts ">
+    <h4>AUTHORIZATION_CLAIM</h4>
+    
+    <p class="muted">value • <code>src/access-token.ts:15:14</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-createsupabaseoperationaccesstokenissuer" data-search="createSupabaseOperationAccessTokenIssuer  function src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm. access-token.test.ts#issues no credential and never calls the signer for a deny decision SupabaseOperationAccessTokenIssuer SupabaseOperationAccessTokenIssuerOptions (options: SupabaseOperationAccessTokenIssuerOptions) =&gt; SupabaseOperationAccessTokenIssuer">
+    <h4>createSupabaseOperationAccessTokenIssuer</h4>
+    
+    <p class="muted">function • <code>src/access-token.ts:67:1</code></p>
+    <p>Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
+bound to one action and one resource.
+
+Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned
+`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this
+package never holds a signing secret. The enforcement role is a database identity used by
+PostgREST role switching, not an application role. It must be provisioned by the schema owner
+with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.
+
+Emitting the claim does not enforce anything by itself. The provider policy must fail closed:
+grant the enforcement role nothing except what policies allow, and have those policies require
+the `ankh_authz` claim to match the exact action and the complete resource of the row. The
+trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list
+and create operations; an id that is unique only within one tenant is not sufficient.
+
+Principal, action and resource identities are bound verbatim. Values that are empty or carry
+surrounding whitespace or control characters are rejected rather than normalized.
+
+Anything other than an explicit `allow` issues no credential. The signer is the only holder of
+signing authority, and its output is rejected unless it signs exactly the requested claims with
+a real signature algorithm.</p>
+    <p><strong>Security tests:</strong> <code>access-token.test.ts#issues no credential and never calls the signer for a deny decision</code></p>
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseOperationAccessTokenIssuer</li><li class="chip">SupabaseOperationAccessTokenIssuerOptions</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: SupabaseOperationAccessTokenIssuerOptions) =&gt; SupabaseOperationAccessTokenIssuer</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>options</code></td>
+                        <td><code>SupabaseOperationAccessTokenIssuerOptions</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>SupabaseOperationAccessTokenIssuer</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
               <h3>src/adapter.ts</h3>
               <article class="item" id="symbol-createsupabasedbadapter" data-search="createSupabaseDbAdapter  function src/adapter.ts  SupabaseDbAdapter SupabaseDbAdapterOptions (options: SupabaseDbAdapterOptions) =&gt; SupabaseDbAdapter">
     <h4>createSupabaseDbAdapter</h4>
@@ -686,7 +755,7 @@
               <article class="item" id="symbol-dbadminsqlexecutionresult" data-search="DbAdminSqlExecutionResult  unknown src/types.ts ">
     <h4>DbAdminSqlExecutionResult</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:65:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:70:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -696,7 +765,7 @@
   </article><article class="item" id="symbol-supabasedbadapter" data-search="SupabaseDbAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:76:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:81:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -706,7 +775,7 @@
   </article><article class="item" id="symbol-supabasedbadapteroptions" data-search="SupabaseDbAdapterOptions  type src/types.ts Options for the Supabase database adapter.&#10;&#10;`accessToken` is the caller-scoped access token, already verified by the host. When present it is&#10;sent as the bearer token so Postgres row level security evaluates the caller&#39;s identity instead&#10;of the anonymous role. The anon key remains the `apikey`. SupabaseRealtimeClient">
     <h4>SupabaseDbAdapterOptions</h4>
     
-    <p class="muted">type • <code>src/types.ts:47:1</code></p>
+    <p class="muted">type • <code>src/types.ts:52:1</code></p>
     <p>Options for the Supabase database adapter.
 
 `accessToken` is the caller-scoped access token, already verified by the host. When present it is
@@ -767,7 +836,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabasedbadminadapter" data-search="SupabaseDbAdminAdapter  unknown src/types.ts ">
     <h4>SupabaseDbAdminAdapter</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:77:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:82:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -777,7 +846,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabasedbadminadapteroptions" data-search="SupabaseDbAdminAdapterOptions  type src/types.ts  DbAdminSqlExecutionResult">
     <h4>SupabaseDbAdminAdapterOptions</h4>
     
-    <p class="muted">type • <code>src/types.ts:57:1</code></p>
+    <p class="muted">type • <code>src/types.ts:62:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -819,10 +888,190 @@ of the anonymous role. The anon key remains the `apikey`.</p>
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-supabaseoperationaccesstoken" data-search="SupabaseOperationAccessToken  type src/types.ts ">
+    <h4>SupabaseOperationAccessToken</h4>
+    
+    <p class="muted">type • <code>src/types.ts:142:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>accessToken</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>expiresAt</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-supabaseoperationaccesstokeninput" data-search="SupabaseOperationAccessTokenInput  type src/types.ts Per-call input: the trusted host&#39;s authorization request and explicit decision.&#10;&#10;The resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into&#10;the token, so an id that is only unique within one tenant is not sufficient.">
+    <h4>SupabaseOperationAccessTokenInput</h4>
+    
+    <p class="muted">type • <code>src/types.ts:136:1</code></p>
+    <p>Per-call input: the trusted host&#39;s authorization request and explicit decision.
+
+The resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into
+the token, so an id that is only unique within one tenant is not sufficient.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>decision</code></td>
+            <td>property</td>
+            <td><code>AuthorizationDecision</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>request</code></td>
+            <td>property</td>
+            <td><code>AuthorizationDecisionRequest</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-supabaseoperationaccesstokenissuer" data-search="SupabaseOperationAccessTokenIssuer  unknown src/types.ts ">
+    <h4>SupabaseOperationAccessTokenIssuer</h4>
+    
+    <p class="muted">unknown • <code>src/types.ts:148:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-supabaseoperationaccesstokenissueroptions" data-search="SupabaseOperationAccessTokenIssuerOptions  type src/types.ts Composition-time options for the operation access token issuer.&#10;&#10;`enforcementRole` names the dedicated least-privilege database role that the provider policy&#10;grants to operation-scoped credentials. `signer` is the host-owned signer. Neither can be chosen&#10;per call. SupabaseOperationTokenSigner">
+    <h4>SupabaseOperationAccessTokenIssuerOptions</h4>
+    
+    <p class="muted">type • <code>src/types.ts:123:1</code></p>
+    <p>Composition-time options for the operation access token issuer.
+
+`enforcementRole` names the dedicated least-privilege database role that the provider policy
+grants to operation-scoped credentials. `signer` is the host-owned signer. Neither can be chosen
+per call.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseOperationTokenSigner</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>enforcementRole</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>now</code></td>
+            <td>property</td>
+            <td><code>(() =&gt; number) | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>signer</code></td>
+            <td>property</td>
+            <td><code>SupabaseOperationTokenSigner</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>ttlSeconds</code></td>
+            <td>property</td>
+            <td><code>number | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-supabaseoperationtokenclaims" data-search="SupabaseOperationTokenClaims  type src/types.ts Claims the issuer asks a host-owned signer to sign for one allowed operation.&#10;&#10;`role` is the dedicated technical enforcement role configured at composition time. It is a&#10;database identity for PostgREST role switching, not an application or business role. The&#10;`ankh_authz` claim carries the exact authorized action and resource.">
+    <h4>SupabaseOperationTokenClaims</h4>
+    
+    <p class="muted">type • <code>src/types.ts:91:1</code></p>
+    <p>Claims the issuer asks a host-owned signer to sign for one allowed operation.
+
+`role` is the dedicated technical enforcement role configured at composition time. It is a
+database identity for PostgREST role switching, not an application or business role. The
+`ankh_authz` claim carries the exact authorized action and resource.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>ankh_authz</code></td>
+            <td>property</td>
+            <td><code>{ readonly action: string; readonly effect: &quot;allow&quot;; readonly resource: { readonly id: string; readonly kind: string; }; }</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>exp</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>iat</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>jti</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>role</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sub</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-supabaseoperationtokensigner" data-search="SupabaseOperationTokenSigner  unknown src/types.ts Host-owned signer that turns issuer-built claims into a compact signed JWT.&#10;&#10;The signer lives at the trusted credential-issuance boundary and holds the signing authority,&#10;for example a Supabase signing key or a KMS-backed asymmetric key. It receives only the claims&#10;built by the issuer and must sign them unchanged; the issuer rejects a token whose payload&#10;differs from the requested claims.">
+    <h4>SupabaseOperationTokenSigner</h4>
+    
+    <p class="muted">unknown • <code>src/types.ts:112:1</code></p>
+    <p>Host-owned signer that turns issuer-built claims into a compact signed JWT.
+
+The signer lives at the trusted credential-issuance boundary and holds the signing authority,
+for example a Supabase signing key or a KMS-backed asymmetric key. It receives only the claims
+built by the issuer and must sign them unchanged; the issuer rejects a token whose payload
+differs from the requested claims.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
   </article><article class="item" id="symbol-supabaserealtimeclient" data-search="SupabaseRealtimeClient  type src/types.ts ">
     <h4>SupabaseRealtimeClient</h4>
     
-    <p class="muted">type • <code>src/types.ts:25:1</code></p>
+    <p class="muted">type • <code>src/types.ts:30:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -849,7 +1098,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   </article><article class="item" id="symbol-supabaserealtimepayload" data-search="SupabaseRealtimePayload  type src/types.ts ">
     <h4>SupabaseRealtimePayload</h4>
     
-    <p class="muted">type • <code>src/types.ts:30:1</code></p>
+    <p class="muted">type • <code>src/types.ts:35:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -919,6 +1168,10 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   package__ankhorage_db_supabase[&quot;@ankhorage/db-supabase&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_db_supabase --&gt; entrypoint_src_index_ts
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
+  package__ankhorage_db_supabase -.-&gt; module_src_access_token_ts
+  module_src_access_token_ts --&gt; module_src_errors_ts
+  module_src_access_token_ts --&gt; module_src_types_ts
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_adapter_ts
   module_src_adapter_ts --&gt; module_src_errors_ts
@@ -951,6 +1204,10 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   package__ankhorage_db_supabase[&quot;@ankhorage/db-supabase&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_db_supabase --&gt; entrypoint_src_index_ts
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
+  package__ankhorage_db_supabase -.-&gt; module_src_access_token_ts
+  module_src_access_token_ts --&gt; module_src_errors_ts
+  module_src_access_token_ts --&gt; module_src_types_ts
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   package__ankhorage_db_supabase -.-&gt; module_src_adapter_ts
   module_src_adapter_ts --&gt; module_src_errors_ts
@@ -982,6 +1239,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
     <h3>Module relationships</h3>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
@@ -990,6 +1248,8 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_realtime_ts[&quot;src/realtime.ts&quot;]
   module_src_types_ts[&quot;src/types.ts&quot;]
   module_src_validation_ts[&quot;src/validation.ts&quot;]
+  module_src_access_token_ts --&gt; module_src_errors_ts
+  module_src_access_token_ts --&gt; module_src_types_ts
   module_src_adapter_ts --&gt; module_src_errors_ts
   module_src_adapter_ts --&gt; module_src_query_ts
   module_src_adapter_ts --&gt; module_src_realtime_ts
@@ -1004,6 +1264,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
@@ -1012,6 +1273,8 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_realtime_ts[&quot;src/realtime.ts&quot;]
   module_src_types_ts[&quot;src/types.ts&quot;]
   module_src_validation_ts[&quot;src/validation.ts&quot;]
+  module_src_access_token_ts --&gt; module_src_errors_ts
+  module_src_access_token_ts --&gt; module_src_types_ts
   module_src_adapter_ts --&gt; module_src_errors_ts
   module_src_adapter_ts --&gt; module_src_query_ts
   module_src_adapter_ts --&gt; module_src_realtime_ts
@@ -1028,6 +1291,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
     <h3>Export graph</h3>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
@@ -1036,6 +1300,8 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_realtime_ts[&quot;src/realtime.ts&quot;]
   module_src_types_ts[&quot;src/types.ts&quot;]
   module_src_validation_ts[&quot;src/validation.ts&quot;]
+  export_AUTHORIZATION_CLAIM[&quot;AUTHORIZATION_CLAIM&quot;]
+  module_src_access_token_ts --&gt; export_AUTHORIZATION_CLAIM
   export_createSupabaseDbAdapter[&quot;createSupabaseDbAdapter&quot;]
   module_src_adapter_ts --&gt; export_createSupabaseDbAdapter
   export_createSupabaseDbAdapter -.-&gt; export_SupabaseDbAdapter
@@ -1044,6 +1310,10 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_admin_ts --&gt; export_createSupabaseDbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-&gt; export_DbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-&gt; export_SupabaseDbAdminAdapterOptions
+  export_createSupabaseOperationAccessTokenIssuer[&quot;createSupabaseOperationAccessTokenIssuer&quot;]
+  module_src_access_token_ts --&gt; export_createSupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-&gt; export_SupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-&gt; export_SupabaseOperationAccessTokenIssuerOptions
   export_DbAdminAdapter[&quot;DbAdminAdapter&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbAdminAdapter
   export_DbAdminAdapter -.-&gt; export_DbAdminResult
@@ -1096,6 +1366,19 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   export_SupabaseDbAdminAdapterOptions[&quot;SupabaseDbAdminAdapterOptions&quot;]
   module_src_types_ts --&gt; export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlExecutionResult
+  export_SupabaseOperationAccessToken[&quot;SupabaseOperationAccessToken&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessToken
+  export_SupabaseOperationAccessTokenInput[&quot;SupabaseOperationAccessTokenInput&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenInput
+  export_SupabaseOperationAccessTokenIssuer[&quot;SupabaseOperationAccessTokenIssuer&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenIssuer
+  export_SupabaseOperationAccessTokenIssuerOptions[&quot;SupabaseOperationAccessTokenIssuerOptions&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenIssuerOptions
+  export_SupabaseOperationAccessTokenIssuerOptions -.-&gt; export_SupabaseOperationTokenSigner
+  export_SupabaseOperationTokenClaims[&quot;SupabaseOperationTokenClaims&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationTokenClaims
+  export_SupabaseOperationTokenSigner[&quot;SupabaseOperationTokenSigner&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationTokenSigner
   export_SupabaseRealtimeClient[&quot;SupabaseRealtimeClient&quot;]
   module_src_types_ts --&gt; export_SupabaseRealtimeClient
   export_SupabaseRealtimePayload[&quot;SupabaseRealtimePayload&quot;]
@@ -1104,6 +1387,7 @@ of the anonymous role. The anon key remains the `apikey`.</p>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_access_token_ts[&quot;src/access-token.ts&quot;]
   module_src_adapter_ts[&quot;src/adapter.ts&quot;]
   module_src_admin_ts[&quot;src/admin.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
@@ -1112,6 +1396,8 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_realtime_ts[&quot;src/realtime.ts&quot;]
   module_src_types_ts[&quot;src/types.ts&quot;]
   module_src_validation_ts[&quot;src/validation.ts&quot;]
+  export_AUTHORIZATION_CLAIM[&quot;AUTHORIZATION_CLAIM&quot;]
+  module_src_access_token_ts --&gt; export_AUTHORIZATION_CLAIM
   export_createSupabaseDbAdapter[&quot;createSupabaseDbAdapter&quot;]
   module_src_adapter_ts --&gt; export_createSupabaseDbAdapter
   export_createSupabaseDbAdapter -.-&gt; export_SupabaseDbAdapter
@@ -1120,6 +1406,10 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   module_src_admin_ts --&gt; export_createSupabaseDbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-&gt; export_DbAdminAdapter
   export_createSupabaseDbAdminAdapter -.-&gt; export_SupabaseDbAdminAdapterOptions
+  export_createSupabaseOperationAccessTokenIssuer[&quot;createSupabaseOperationAccessTokenIssuer&quot;]
+  module_src_access_token_ts --&gt; export_createSupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-&gt; export_SupabaseOperationAccessTokenIssuer
+  export_createSupabaseOperationAccessTokenIssuer -.-&gt; export_SupabaseOperationAccessTokenIssuerOptions
   export_DbAdminAdapter[&quot;DbAdminAdapter&quot;]
   module_node_modules__ankhorage_contracts_dist_db_d_ts --&gt; export_DbAdminAdapter
   export_DbAdminAdapter -.-&gt; export_DbAdminResult
@@ -1172,6 +1462,19 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   export_SupabaseDbAdminAdapterOptions[&quot;SupabaseDbAdminAdapterOptions&quot;]
   module_src_types_ts --&gt; export_SupabaseDbAdminAdapterOptions
   export_SupabaseDbAdminAdapterOptions -.-&gt; export_DbAdminSqlExecutionResult
+  export_SupabaseOperationAccessToken[&quot;SupabaseOperationAccessToken&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessToken
+  export_SupabaseOperationAccessTokenInput[&quot;SupabaseOperationAccessTokenInput&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenInput
+  export_SupabaseOperationAccessTokenIssuer[&quot;SupabaseOperationAccessTokenIssuer&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenIssuer
+  export_SupabaseOperationAccessTokenIssuerOptions[&quot;SupabaseOperationAccessTokenIssuerOptions&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationAccessTokenIssuerOptions
+  export_SupabaseOperationAccessTokenIssuerOptions -.-&gt; export_SupabaseOperationTokenSigner
+  export_SupabaseOperationTokenClaims[&quot;SupabaseOperationTokenClaims&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationTokenClaims
+  export_SupabaseOperationTokenSigner[&quot;SupabaseOperationTokenSigner&quot;]
+  module_src_types_ts --&gt; export_SupabaseOperationTokenSigner
   export_SupabaseRealtimeClient[&quot;SupabaseRealtimeClient&quot;]
   module_src_types_ts --&gt; export_SupabaseRealtimeClient
   export_SupabaseRealtimePayload[&quot;SupabaseRealtimePayload&quot;]
@@ -1250,6 +1553,30 @@ of the anonymous role. The anon key remains the `apikey`.</p>
   participant_normalizeAdminConfig--&gt;&gt;participant_createSupabaseDbAdminAdapter: return
 </pre>
     </details>
+  </article><article class="item" data-search="createSupabaseOperationAccessTokenIssuer sequence diagrams/sequences/create-supabase-operation-access-token-issuer.mmd">
+    <h3>createSupabaseOperationAccessTokenIssuer sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-supabase-operation-access-token-issuer.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_createSupabaseOperationAccessTokenIssuer as createSupabaseOperationAccessTokenIssuer
+  participant participant_validateEnforcementRole as validateEnforcementRole
+  participant participant_validateTtl as validateTtl
+  participant_createSupabaseOperationAccessTokenIssuer-&gt;&gt;participant_validateEnforcementRole: validateEnforcementRole()
+  participant_validateEnforcementRole--&gt;&gt;participant_createSupabaseOperationAccessTokenIssuer: return
+  participant_createSupabaseOperationAccessTokenIssuer-&gt;&gt;participant_validateTtl: validateTtl()
+  participant_validateTtl--&gt;&gt;participant_createSupabaseOperationAccessTokenIssuer: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_createSupabaseOperationAccessTokenIssuer as createSupabaseOperationAccessTokenIssuer
+  participant participant_validateEnforcementRole as validateEnforcementRole
+  participant participant_validateTtl as validateTtl
+  participant_createSupabaseOperationAccessTokenIssuer-&gt;&gt;participant_validateEnforcementRole: validateEnforcementRole()
+  participant_validateEnforcementRole--&gt;&gt;participant_createSupabaseOperationAccessTokenIssuer: return
+  participant_createSupabaseOperationAccessTokenIssuer-&gt;&gt;participant_validateTtl: validateTtl()
+  participant_validateTtl--&gt;&gt;participant_createSupabaseOperationAccessTokenIssuer: return
+</pre>
+    </details>
   </article><article class="item" data-search="normalizeRealtimeEvent sequence diagrams/sequences/normalize-realtime-event.mmd">
     <h3>normalizeRealtimeEvent sequence</h3>
     <p class="muted"><code>diagrams/sequences/normalize-realtime-event.mmd</code></p>
@@ -1288,7 +1615,84 @@ of the anonymous role. The anon key remains the `apikey`.</p>
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        <section id="view-src-adapter-ts" class="view" data-view="src/adapter.ts" hidden>
+        <section id="view-src-access-token-ts" class="view" data-view="src/access-token.ts" hidden>
+    <section class="panel">
+      <h2>src/access-token.ts</h2>
+      <article class="item" data-search="createSupabaseOperationAccessTokenIssuer src/access-token.ts Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token&#10;bound to one action and one resource.&#10;&#10;Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned&#10;`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this&#10;package never holds a signing secret. The enforcement role is a database identity used by&#10;PostgREST role switching, not an application role. It must be provisioned by the schema owner&#10;with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.&#10;&#10;Emitting the claim does not enforce anything by itself. The provider policy must fail closed:&#10;grant the enforcement role nothing except what policies allow, and have those policies require&#10;the `ankh_authz` claim to match the exact action and the complete resource of the row. The&#10;trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list&#10;and create operations; an id that is unique only within one tenant is not sufficient.&#10;&#10;Principal, action and resource identities are bound verbatim. Values that are empty or carry&#10;surrounding whitespace or control characters are rejected rather than normalized.&#10;&#10;Anything other than an explicit `allow` issues no credential. The signer is the only holder of&#10;signing authority, and its output is rejected unless it signs exactly the requested claims with&#10;a real signature algorithm. access-token.test.ts#issues no credential and never calls the signer for a deny decision">
+    <h3>createSupabaseOperationAccessTokenIssuer</h3>
+    <p class="muted"><code>src/access-token.ts:67:1</code></p>
+    <p>Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
+bound to one action and one resource.
+
+Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned
+`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this
+package never holds a signing secret. The enforcement role is a database identity used by
+PostgREST role switching, not an application role. It must be provisioned by the schema owner
+with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.
+
+Emitting the claim does not enforce anything by itself. The provider policy must fail closed:
+grant the enforcement role nothing except what policies allow, and have those policies require
+the `ankh_authz` claim to match the exact action and the complete resource of the row. The
+trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list
+and create operations; an id that is unique only within one tenant is not sufficient.
+
+Principal, action and resource identities are bound verbatim. Values that are empty or carry
+surrounding whitespace or control characters are rejected rather than normalized.
+
+Anything other than an explicit `allow` issues no credential. The signer is the only holder of
+signing authority, and its output is rejected unless it signs exactly the requested claims with
+a real signature algorithm.</p>
+<p><strong>Security tests:</strong> <code>access-token.test.ts#issues no credential and never calls the signer for a deny decision</code></p></article><article class="item" data-search="signClaims src/access-token.ts ">
+    <h3>signClaims</h3>
+    <p class="muted"><code>src/access-token.ts:98:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="snapshotClaims src/access-token.ts ">
+    <h3>snapshotClaims</h3>
+    <p class="muted"><code>src/access-token.ts:115:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="providerFailure src/access-token.ts ">
+    <h3>providerFailure</h3>
+    <p class="muted"><code>src/access-token.ts:126:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="validateEnforcementRole src/access-token.ts ">
+    <h3>validateEnforcementRole</h3>
+    <p class="muted"><code>src/access-token.ts:134:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="validateTtl src/access-token.ts ">
+    <h3>validateTtl</h3>
+    <p class="muted"><code>src/access-token.ts:150:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="requireExact src/access-token.ts ">
+    <h3>requireExact</h3>
+    <p class="muted"><code>src/access-token.ts:158:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="toIssuedAt src/access-token.ts ">
+    <h3>toIssuedAt</h3>
+    <p class="muted"><code>src/access-token.ts:169:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createClaims src/access-token.ts ">
+    <h3>createClaims</h3>
+    <p class="muted"><code>src/access-token.ts:178:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isFaithfullySigned src/access-token.ts ">
+    <h3>isFaithfullySigned</h3>
+    <p class="muted"><code>src/access-token.ts:204:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="decodeSegment src/access-token.ts ">
+    <h3>decodeSegment</h3>
+    <p class="muted"><code>src/access-token.ts:215:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isRecord src/access-token.ts ">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/access-token.ts:227:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="sameJson src/access-token.ts ">
+    <h3>sameJson</h3>
+    <p class="muted"><code>src/access-token.ts:232:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-adapter-ts" class="view" data-view="src/adapter.ts" hidden>
     <section class="panel">
       <h2>src/adapter.ts</h2>
       <article class="item" data-search="createSupabaseDbAdapter src/adapter.ts ">

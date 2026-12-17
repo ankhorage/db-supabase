@@ -1,4 +1,5 @@
 graph LR
+  module_src_access_token_ts["src/access-token.ts"]
   module_src_adapter_ts["src/adapter.ts"]
   module_src_admin_ts["src/admin.ts"]
   module_src_errors_ts["src/errors.ts"]
@@ -7,6 +8,8 @@ graph LR
   module_src_realtime_ts["src/realtime.ts"]
   module_src_types_ts["src/types.ts"]
   module_src_validation_ts["src/validation.ts"]
+  module_src_access_token_ts --> module_src_errors_ts
+  module_src_access_token_ts --> module_src_types_ts
   module_src_adapter_ts --> module_src_errors_ts
   module_src_adapter_ts --> module_src_query_ts
   module_src_adapter_ts --> module_src_realtime_ts

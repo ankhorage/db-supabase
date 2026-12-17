@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_createSupabaseOperationAccessTokenIssuer as createSupabaseOperationAccessTokenIssuer
+  participant participant_validateEnforcementRole as validateEnforcementRole
+  participant participant_validateTtl as validateTtl
+  participant_createSupabaseOperationAccessTokenIssuer->>participant_validateEnforcementRole: validateEnforcementRole()
+  participant_validateEnforcementRole-->>participant_createSupabaseOperationAccessTokenIssuer: return
+  participant_createSupabaseOperationAccessTokenIssuer->>participant_validateTtl: validateTtl()
+  participant_validateTtl-->>participant_createSupabaseOperationAccessTokenIssuer: return

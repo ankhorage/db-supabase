@@ -1,5 +1,11 @@
 # Public API
 
+## AUTHORIZATION_CLAIM
+
+Kind: `value`
+Module: `src/access-token.ts`
+Source: `src/access-token.ts:15:14`
+
 ## createSupabaseDbAdapter
 
 Kind: `function`
@@ -23,6 +29,42 @@ Source: `src/admin.ts:20:1`
 - `(options: SupabaseDbAdminAdapterOptions) => DbAdminAdapter`
   - options: `SupabaseDbAdminAdapterOptions`
   - returns: `DbAdminAdapter`
+
+## createSupabaseOperationAccessTokenIssuer
+
+Kind: `function`
+Module: `src/access-token.ts`
+Source: `src/access-token.ts:67:1`
+
+Creates an issuer that turns an explicit allow decision into a short-lived Supabase access token
+bound to one action and one resource.
+
+Composition supplies a dedicated, least-privilege technical `enforcementRole` and a host-owned
+`signer`; neither the role, the algorithm nor extra claims can be chosen per call, and this
+package never holds a signing secret. The enforcement role is a database identity used by
+PostgREST role switching, not an application role. It must be provisioned by the schema owner
+with no inherited application-user, admin or service-role privileges and without `BYPASSRLS`.
+
+Emitting the claim does not enforce anything by itself. The provider policy must fail closed:
+grant the enforcement role nothing except what policies allow, and have those policies require
+the `ankh_authz` claim to match the exact action and the complete resource of the row. The
+trusted host must supply a complete, tenant-qualified resource, or the tenant resource for list
+and create operations; an id that is unique only within one tenant is not sufficient.
+
+Principal, action and resource identities are bound verbatim. Values that are empty or carry
+surrounding whitespace or control characters are rejected rather than normalized.
+
+Anything other than an explicit `allow` issues no credential. The signer is the only holder of
+signing authority, and its output is rejected unless it signs exactly the requested claims with
+a real signature algorithm.
+
+Security tests: `access-token.test.ts#issues no credential and never calls the signer for a deny decision`
+
+### Signatures
+
+- `(options: SupabaseOperationAccessTokenIssuerOptions) => SupabaseOperationAccessTokenIssuer`
+  - options: `SupabaseOperationAccessTokenIssuerOptions`
+  - returns: `SupabaseOperationAccessTokenIssuer`
 
 ## DbAdminAdapter
 
@@ -50,7 +92,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:113:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:65:1`
+Source: `src/types.ts:70:1`
 
 ## DbChangeEvent
 
@@ -194,13 +236,13 @@ Source: `src/realtime.ts:37:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:76:1`
+Source: `src/types.ts:81:1`
 
 ## SupabaseDbAdapterOptions
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:47:1`
+Source: `src/types.ts:52:1`
 
 Options for the Supabase database adapter.
 
@@ -224,13 +266,13 @@ of the anonymous role. The anon key remains the `apikey`.
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:77:1`
+Source: `src/types.ts:82:1`
 
 ## SupabaseDbAdminAdapterOptions
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:57:1`
+Source: `src/types.ts:62:1`
 
 ### Members
 
@@ -242,11 +284,105 @@ Source: `src/types.ts:57:1`
 | serviceRoleKey | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
 
+## SupabaseOperationAccessToken
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:142:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessToken | property | `string` | yes |  |
+| expiresAt | property | `number` | yes |  |
+
+## SupabaseOperationAccessTokenInput
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:136:1`
+
+Per-call input: the trusted host's authorization request and explicit decision.
+
+The resource must be complete and tenant-qualified: its `kind` and `id` are bound verbatim into
+the token, so an id that is only unique within one tenant is not sufficient.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| decision | property | `AuthorizationDecision` | yes |  |
+| request | property | `AuthorizationDecisionRequest` | yes |  |
+
+## SupabaseOperationAccessTokenIssuer
+
+Kind: `unknown`
+Module: `src/types.ts`
+Source: `src/types.ts:148:1`
+
+## SupabaseOperationAccessTokenIssuerOptions
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:123:1`
+
+Composition-time options for the operation access token issuer.
+
+`enforcementRole` names the dedicated least-privilege database role that the provider policy
+grants to operation-scoped credentials. `signer` is the host-owned signer. Neither can be chosen
+per call.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| enforcementRole | property | `string` | yes |  |
+| now | property | `(() => number) \| undefined` | no |  |
+| signer | property | `SupabaseOperationTokenSigner` | yes |  |
+| ttlSeconds | property | `number \| undefined` | no |  |
+
+## SupabaseOperationTokenClaims
+
+Kind: `type`
+Module: `src/types.ts`
+Source: `src/types.ts:91:1`
+
+Claims the issuer asks a host-owned signer to sign for one allowed operation.
+
+`role` is the dedicated technical enforcement role configured at composition time. It is a
+database identity for PostgREST role switching, not an application or business role. The
+`ankh_authz` claim carries the exact authorized action and resource.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| ankh_authz | property | `{ readonly action: string; readonly effect: "allow"; readonly resource: { readonly id: string; readonly kind: string; }; }` | yes |  |
+| exp | property | `number` | yes |  |
+| iat | property | `number` | yes |  |
+| jti | property | `string` | yes |  |
+| role | property | `string` | yes |  |
+| sub | property | `string` | yes |  |
+
+## SupabaseOperationTokenSigner
+
+Kind: `unknown`
+Module: `src/types.ts`
+Source: `src/types.ts:112:1`
+
+Host-owned signer that turns issuer-built claims into a compact signed JWT.
+
+The signer lives at the trusted credential-issuance boundary and holds the signing authority,
+for example a Supabase signing key or a KMS-backed asymmetric key. It receives only the claims
+built by the issuer and must sign them unchanged; the issuer rejects a token whose payload
+differs from the requested claims.
+
 ## SupabaseRealtimeClient
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:25:1`
+Source: `src/types.ts:30:1`
 
 ### Members
 
@@ -259,7 +395,7 @@ Source: `src/types.ts:25:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:30:1`
+Source: `src/types.ts:35:1`
 
 ### Members
 
