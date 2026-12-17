@@ -112,7 +112,7 @@ Security tests: `access-token.test.ts#issues no credential and never calls the s
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:127:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:167:1`
 
 ### Members
 
@@ -128,7 +128,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:127:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:115:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:149:1`
 
 ## DbAdminSqlExecutionResult
 

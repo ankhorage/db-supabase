@@ -151,7 +151,7 @@
     "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-      "line": 127,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [
@@ -213,7 +213,7 @@
     "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-      "line": 115,
+      "line": 149,
       "column": 1
     },
     "exportPaths": [
