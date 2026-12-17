@@ -170,6 +170,20 @@ test('rejects signer output that does not match the requested claims', async () 
   expect(extra).toMatchObject({ ok: false, error: { code: 'provider_error' } });
 });
 
+test('rejects a signer that mutates the authorized claims in place', async () => {
+  const result = await issuer({
+    signer: (claims) => {
+      claims.role = 'service_role';
+      claims.exp = 1_700_003_600;
+      claims.ankh_authz.resource.id = 'tenant-2/project-2';
+      return Promise.resolve(
+        `${encode({ alg: 'ES256', kid: 'k1', typ: 'JWT' })}.${encode(claims)}.c2ln`,
+      );
+    },
+  })({ request, decision: allow });
+  expect(result).toMatchObject({ ok: false, error: { code: 'provider_error' } });
+});
+
 test('rejects unsigned, malformed and failing signer output without leaking details', async () => {
   const unsigned = await issuer({ signer: createSigner([], (claims) => claims, 'none') })({
     request,
@@ -186,4 +200,9 @@ test('rejects unsigned, malformed and failing signer output without leaking deta
   })({ request, decision: allow });
   expect(failing).toMatchObject({ ok: false, error: { code: 'provider_error' } });
   expect(JSON.stringify(failing)).not.toContain('secret-material');
+  const typeError = await issuer({
+    signer: () => Promise.reject(new TypeError('kms credential secret-material')),
+  })({ request, decision: allow });
+  expect(typeError).toMatchObject({ ok: false, error: { code: 'provider_error' } });
+  expect(JSON.stringify(typeError)).not.toContain('secret-material');
 });

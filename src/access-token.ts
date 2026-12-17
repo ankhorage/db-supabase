@@ -80,15 +80,16 @@ export function createSupabaseOperationAccessTokenIssuer(
         ),
       };
     }
+    let claims: SupabaseOperationTokenClaims;
     try {
-      const claims = createClaims(request, decision, enforcementRole, ttl, now());
-      return await signClaims(signer, claims);
+      claims = createClaims(request, decision, enforcementRole, ttl, now());
     } catch (error) {
       if (error instanceof TypeError) {
         return { ok: false, error: createDbError('validation_error', error.message) };
       }
       return providerFailure();
     }
+    return signClaims(signer, claims);
   };
 }
 
@@ -97,11 +98,27 @@ async function signClaims(
   signer: SupabaseOperationAccessTokenIssuerOptions['signer'],
   claims: SupabaseOperationTokenClaims,
 ): Promise<IssuerResult> {
-  const accessToken = await signer(claims);
-  if (!isFaithfullySigned(accessToken, claims)) {
+  const expectedClaims = snapshotClaims(claims);
+  try {
+    const accessToken = await signer(claims);
+    if (!isFaithfullySigned(accessToken, expectedClaims)) {
+      return providerFailure();
+    }
+    return { ok: true, data: { accessToken, expiresAt: expectedClaims.exp } };
+  } catch {
     return providerFailure();
   }
-  return { ok: true, data: { accessToken, expiresAt: claims.exp } };
+}
+
+/** Retains the authorized claims independently of the mutable object handed to the signer. */
+function snapshotClaims(claims: SupabaseOperationTokenClaims): SupabaseOperationTokenClaims {
+  return Object.freeze({
+    ...claims,
+    ankh_authz: Object.freeze({
+      ...claims.ankh_authz,
+      resource: Object.freeze({ ...claims.ankh_authz.resource }),
+    }),
+  });
 }
 
 /** Builds the failure result for a signer or provider problem without leaking details. */
