@@ -8,7 +8,7 @@
         "@ankhorage/contracts": "^29.27.1",
       },
       "devDependencies": {
-        "@ankhorage/ankh": "^0.13.44",
+        "@ankhorage/ankh": "^0.13.45",
         "@ankhorage/devtools": "^3.4.8",
         "@ankhorage/paradox": "^0.7.8",
         "@types/bun": "^1.4.5",
@@ -26,7 +26,7 @@
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
 
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.44", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.27.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-EkWe5A4QcfYydizYXNPsDAeAi+oPAFa39jDn9BV/shpOcyW3krq6Jwx/Z7rSOnRTYNvTVWMhHp0zu2eHmXYDFA=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.45", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.27.1", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-RacbM1207MyVtg0IHwEb+7zT6/U/7u4B/8U9cQbeBp0m+aPWE6SrOO7JGKap4EtQhl1wL649+/Zh6K0KJdisxw=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.10.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.6.1" } }, "sha512-qR8DTxqIUPKfG8M0wC/djZStctoCOAsdJ+B/BKT7SGPeR1HUlukAnv2PMT74QhfE54NNCAeJ1NYnXOurYxsSCg=="],
 
