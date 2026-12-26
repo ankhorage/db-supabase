@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.3.28",
+      "value": "v2.3.29",
       "color": "cb3837"
     },
     {
@@ -387,7 +387,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 167,
+        "line": 176,
         "column": 1
       },
       "exportPaths": [
@@ -449,7 +449,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 149,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -626,7 +626,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 116,
+        "line": 125,
         "column": 1
       },
       "exportPaths": [
@@ -663,7 +663,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 105,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -716,7 +716,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 133,
+        "line": 142,
         "column": 1
       },
       "exportPaths": [
@@ -738,7 +738,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 111,
+        "line": 120,
         "column": 1
       },
       "exportPaths": [
@@ -797,7 +797,7 @@
       "modulePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/contracts/dist/db.d.ts",
-        "line": 98,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -812,6 +812,13 @@
           "name": "defaultValue",
           "kind": "property",
           "type": "string | number | boolean | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "generatedOnInsert",
+          "kind": "property",
+          "type": "DbFieldGeneration | undefined",
           "required": false,
           "description": null
         },
@@ -3564,6 +3571,11 @@
       {
         "fromSymbol": "DbCollectionDefinition",
         "toType": "DbFieldDefinition",
+        "sourcePath": "node_modules/@ankhorage/contracts/dist/db.d.ts"
+      },
+      {
+        "fromSymbol": "DbFieldDefinition",
+        "toType": "DbFieldGeneration",
         "sourcePath": "node_modules/@ankhorage/contracts/dist/db.d.ts"
       },
       {

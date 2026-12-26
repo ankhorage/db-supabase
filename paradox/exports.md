@@ -119,7 +119,7 @@ Security tests: `access-token.test.ts#issues no credential and never calls the s
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:167:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:176:1`
 
 ### Members
 
@@ -135,7 +135,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:167:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:149:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:158:1`
 
 ## DbAdminSqlExecutionResult
 
@@ -187,7 +187,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:82:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:116:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:125:1`
 
 ### Members
 
@@ -200,7 +200,7 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:116:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:105:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:114:1`
 
 ### Members
 
@@ -215,13 +215,13 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:105:1`
 
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:133:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:142:1`
 
 ## DbCollectionReference
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:111:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:120:1`
 
 ### Members
 
@@ -240,13 +240,14 @@ Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:86:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/contracts/dist/db.d.ts`
-Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:98:1`
+Source: `node_modules/@ankhorage/contracts/dist/db.d.ts:106:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | defaultValue | property | `string \| number \| boolean \| null \| undefined` | no |  |
+| generatedOnInsert | property | `DbFieldGeneration \| undefined` | no |  |
 | name | property | `string` | yes |  |
 | required | property | `boolean \| undefined` | no |  |
 | type | property | `DbFieldType` | yes |  |
