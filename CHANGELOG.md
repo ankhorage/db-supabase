@@ -1,5 +1,11 @@
 # @ankhorage/supabase-db
 
+## 2.3.43
+
+### Patch Changes
+
+- eea1cd9: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.3.42
 
 ### Patch Changes
